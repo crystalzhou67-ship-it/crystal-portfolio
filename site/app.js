@@ -4,6 +4,7 @@ import { readMemories, getMemory, patchMemory } from './memory-store.js';
 
 const $ = selector => document.querySelector(selector);
 const publicEdition = document.documentElement.hasAttribute('data-public-edition');
+const awardImageLabel = document.documentElement.hasAttribute('data-redacted-awards') ? '查看大图' : '查看原图';
 const stage = $('#scene-stage'), hint = $('#interaction-hint'), roomModal = $('#room-modal'), roomDialog = roomModal.querySelector('.project-dialog');
 const sceneStart = $('#scene-start'), sceneExit = $('#scene-exit'), sceneRestart = $('#scene-restart'), roomShortcuts = $('#scene-room-shortcuts');
 const photoFocus = $('#life-photo-focus'), photoFocusIndex = $('#life-focus-index'), photoFocusEdit = $('#life-focus-edit');
@@ -154,8 +155,8 @@ function openAward(index) {
       link.href = `${folder}/${encodeURIComponent(file)}`;
       link.target = '_blank';
       link.rel = 'noopener';
-      link.setAttribute('aria-label', `在新标签页查看原图：${title}`);
-      link.title = '查看原图';
+      link.setAttribute('aria-label', `在新标签页${awardImageLabel}：${title}`);
+      link.title = awardImageLabel;
       const image = document.createElement('img');
       image.src = `${folder}/preview/${encodeURIComponent(stem)}.webp`;
       image.alt = title;
