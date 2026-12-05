@@ -1,0 +1,22 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 67.9955 68.347" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#230;&#156;&#168;">
+<ellipse id="Ellipse 177" cx="33.9978" cy="34.1735" rx="33.9978" ry="34.1735" fill="url(#paint0_radial_0_24)"/>
+<ellipse id="Ellipse 179" cx="34.3512" cy="34.5307" rx="24.8923" ry="25.0209" fill="url(#paint1_radial_0_24)"/>
+<path id="Vector 134" d="M26.3171 20.8281C26.3171 23.6771 27.8759 29.3749 34.1113 29.3749C40.3467 29.3749 41.9056 24.3893 41.9056 20.8281" stroke="var(--stroke-0, white)" stroke-width="2.24217" stroke-linecap="round"/>
+<path id="Vector 135" d="M21.3583 53.5914C22.5393 49.5554 23.484 33.6489 34.1126 33.6489C44.7411 33.6489 46.1763 49.5627 47.121 53.1238" stroke="var(--stroke-0, white)" stroke-width="2.24217" stroke-linecap="round"/>
+<path id="Vector 136" d="M34.1127 17.979V56.8228" stroke="var(--stroke-0, white)" stroke-width="2.24217" stroke-linecap="round"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_24" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(33.9978 34.1735) rotate(90) scale(34.1735 33.9978)">
+<stop offset="0.0576923" stop-color="#34F49A"/>
+<stop offset="0.846154" stop-color="#CCFFE7"/>
+<stop offset="1" stop-color="#FEFEFE" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint1_radial_0_24" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(34.3512 34.5307) rotate(90) scale(25.0209 24.8923)">
+<stop offset="0.293269" stop-color="#34F49A"/>
+<stop offset="0.528846" stop-color="#50FAAA" stop-opacity="0.55"/>
+<stop offset="0.754807" stop-color="#B1FFDA" stop-opacity="0.1"/>
+<stop offset="1" stop-color="white"/>
+</radialGradient>
+</defs>
+</svg>

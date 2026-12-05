@@ -1,0 +1,108 @@
+<!doctype html>
+<html data-public-edition lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#efeee9" />
+    <title>Crystal · 空间作品集</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <main class="experience" aria-label="Crystal 的三维作品集空间">
+      <section class="stage-shell" aria-label="三维空间场景">
+        <div class="scene-stage" id="scene-stage" data-scene="bedroom">
+          <canvas id="scene-canvas" aria-label="三维空间，可以使用鼠标探索并点击门和作品"></canvas>
+          <div class="scene-error" id="scene-error" role="alert" hidden></div>
+          <p class="visually-hidden" id="interaction-hint" role="status">点击电脑开启旅程</p>
+          <nav class="scene-keyboard" aria-label="键盘导航">
+            <button id="scene-start" type="button">开启旅程</button>
+            <div id="scene-room-shortcuts" hidden>
+              <button type="button" data-room="studio">设计工作台</button>
+              <button type="button" data-room="life">生活空间</button>
+              <button type="button" data-room="about">关于我</button>
+            </div>
+            <button id="scene-restart" type="button" hidden>重新开始</button>
+          </nav>
+          <div class="scene-top-controls">
+            <button class="scene-exit" id="scene-exit" type="button" hidden><span aria-hidden="true">←</span> 返回走廊</button>
+            <div class="room-controls" id="life-controls" hidden>
+              <button id="lamp-button" type="button" aria-pressed="false" title="打开或关闭照片灯"><span aria-hidden="true">○</span><span id="lamp-label">灯光关闭</span></button>
+              <button id="wind-button" type="button" title="模拟微风"><span aria-hidden="true">≋</span> 微风</button>
+              <button id="upload-photos" type="button" title="添加照片与文字">＋ 添加记录</button>
+            </div>
+            <nav class="room-controls" id="about-controls" aria-label="关于我章节" hidden>
+              <span id="about-section">Crystal</span><button id="about-awards" type="button">Awards</button><button id="about-skills" type="button">Skills</button>
+            </nav>
+          </div>
+          <div class="studio-project-links" id="studio-project-links" role="group" aria-label="工作台项目" hidden></div>
+          <section class="studio-project-detail" id="studio-project-detail" aria-labelledby="studio-project-title" hidden>
+            <button class="studio-project-close" id="studio-project-close" type="button">挂回 <span aria-hidden="true">×</span></button>
+            <div class="studio-project-overview studio-project-print">
+              <h2 id="studio-project-title"></h2>
+              <p class="studio-project-summary" id="studio-project-summary"></p>
+            </div>
+            <p class="studio-project-role studio-project-print" id="studio-project-role"></p>
+            <a class="primary-action studio-project-print" id="studio-project-link" target="_blank" rel="noopener noreferrer"><span id="studio-project-link-label">打开项目</span> <span aria-hidden="true">↗</span></a>
+          </section>
+          <button class="resume-trigger" id="resume-trigger" type="button" aria-haspopup="dialog" aria-controls="resume-modal" hidden>了解更多 <span aria-hidden="true">»</span></button>
+          <div class="life-photo-focus" id="life-photo-focus" role="group" aria-label="相片近景" hidden>
+            <button id="life-focus-prev" type="button" aria-label="前一张相片">←</button>
+            <output id="life-focus-index" aria-live="polite"></output>
+            <button id="life-focus-next" type="button" aria-label="后一张相片">→</button>
+            <button id="life-focus-edit" type="button">编辑记录</button>
+            <button id="life-focus-back" type="button">回到全景</button>
+          </div>
+          <a class="life-profile" href="https://xhslink.cn/o/7j8POtc5MdK" target="_blank" rel="noopener noreferrer" aria-label="我的小红书主页（在新标签页打开）">
+            <img src="./assets/life-profile-button.webp" width="1157" height="311" alt="" draggable="false" />
+          </a>
+          <div class="toast" id="toast" role="status" hidden></div>
+          <span class="visually-hidden" id="skill-status" role="status"></span>
+        </div>
+      </section>
+      <div class="modal-backdrop paper-backdrop" id="room-modal" hidden>
+        <section class="project-dialog room-dialog paper-dialog" role="dialog" aria-modal="true" aria-labelledby="room-title" tabindex="-1">
+          <button class="dialog-close" id="room-close" type="button" aria-label="关闭内容">×</button>
+          <p class="eyebrow" id="room-eyebrow">ROOM CONTENT</p><h1 id="room-title">生活空间</h1>
+          <div id="room-content"></div>
+        </section>
+      </div>
+      <div class="modal-backdrop paper-backdrop award-backdrop" id="award-modal" hidden>
+        <section class="award-dialog paper-dialog" role="dialog" aria-modal="true" aria-labelledby="award-title">
+          <header class="award-header">
+            <h1 id="award-title"></h1>
+            <button class="dialog-close" id="award-close" type="button" aria-label="关闭奖项">×</button>
+          </header>
+          <div class="award-scroll" id="award-scroll" tabindex="0" role="region" aria-label="证书图片">
+            <ul class="award-gallery" id="award-gallery"></ul>
+          </div>
+        </section>
+      </div>
+      <div class="modal-backdrop paper-backdrop award-backdrop" id="resume-modal" hidden>
+        <section class="award-dialog resume-dialog paper-dialog" role="dialog" aria-modal="true" aria-labelledby="resume-title">
+          <header class="award-header">
+            <h1 id="resume-title">个人简历</h1>
+            <button class="dialog-close" id="resume-close" type="button" aria-label="关闭简历">×</button>
+          </header>
+          <div class="resume-book" id="resume-book">
+            <div class="resume-spread resume-art" id="resume-spread" data-page="profile" role="img" aria-label="个人简历跨页，含教育背景、项目与实习经历、荣誉和技能"></div>
+            <div class="resume-base resume-half" aria-hidden="true">
+              <div class="resume-art" data-page="profile"></div>
+            </div>
+            <div class="resume-leaf" id="resume-leaf" aria-hidden="true">
+              <div class="resume-half resume-front"><div class="resume-art" data-page="profile"></div></div>
+              <div class="resume-half resume-back"><div class="resume-art" data-page="contact"></div></div>
+            </div>
+          </div>
+          <nav class="resume-controls" aria-label="简历翻页">
+            <button id="resume-prev" type="button" aria-disabled="true"><span aria-hidden="true">‹</span> 上一页</button>
+            <span id="resume-page" role="status" aria-label="第 1 页，共 2 页">1 / 2</span>
+            <button id="resume-next" type="button" aria-disabled="false">下一页 <span aria-hidden="true">›</span></button>
+            <a id="resume-original" target="_blank" rel="noopener">查看原图</a>
+          </nav>
+        </section>
+      </div>
+      <input id="memory-file" class="visually-hidden" type="file" accept="image/*" />
+    </main>
+  </body>
+</html>

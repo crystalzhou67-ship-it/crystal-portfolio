@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffcb45">
+<title>我的情绪压力球</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#eef0f1;color:#202020;font-family:"Microsoft YaHei","PingFang SC",sans-serif;letter-spacing:0}button,input,textarea{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:3px solid #986500;outline-offset:3px}button:disabled{cursor:default}body{display:flex;justify-content:center;align-items:flex-start}#app{position:relative;width:375px;max-width:100vw;overflow:hidden;background:#fff;height:812px;max-height:100dvh;box-shadow:0 8px 45px #00000012}.screen{position:absolute;inset:0;overflow:hidden}.screen[hidden]{display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.guide-track{display:flex;height:100%;width:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x}.guide-track::-webkit-scrollbar{display:none}.guide{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always}.guide-art{display:block;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none}.hit{position:absolute;display:block;background:transparent;border:0;padding:0;color:transparent;border-radius:8px}.guide-dot{top:78.1%;width:8.5%;height:2.8%;border-radius:50%}.guide-dot:nth-of-type(1){left:37%}.guide-dot:nth-of-type(2){left:45.5%}.guide-dot:nth-of-type(3){left:54%}.start{left:21.2%;top:84.2%;width:57.2%;height:8.3%;border-radius:50px}.start:active{background:#fff3}.guide-advance{left:8%;top:20%;width:84%;height:50%;border-radius:0}#home{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-y}#home::-webkit-scrollbar{display:none}.home-content{position:relative;width:375px;height:1168px;transform-origin:top left}.home-art{width:375px;height:1168px;display:block;pointer-events:none;user-select:none}.emotion-area{position:absolute;left:0;top:120px;width:375px;height:270px;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 12px,#000 258px,transparent);mask-image:linear-gradient(to bottom,transparent,#000 12px,#000 258px,transparent)}.emotion-area video{position:absolute;top:-35px;left:0;width:375px;height:375px;object-fit:cover}.ball-touch{left:85px;top:180px;width:203px;height:200px;border-radius:50%}.emotion-area.poke video{animation:poke .65s ease-in-out}.emotion-area.calm video{filter:saturate(.9)}@keyframes poke{0%,100%{transform:scale(1)}35%{transform:translateY(-7px) scale(1.035,.97)}65%{transform:translateY(2px) scale(.98,1.025)}}.label{position:absolute;pointer-events:none;object-fit:fill}.label-heart{left:60px;top:169px;width:85px;height:29px}.label-skin{left:245px;top:281px;width:85px;height:30px}.label-temp{left:65px;top:316px;width:70px;height:30px}.mood-value{position:absolute;left:143px;top:408px;width:89px;height:42px;background:#fff;text-align:center;color:#ffaf00;line-height:42px;font-family:Impact,"Arial Narrow",sans-serif;font-style:italic;font-size:40px}.mood-value small{font-size:15px;margin-left:1px}.edit{left:9px;top:60px;width:35px;height:38px}.settings{left:47px;top:60px;width:35px;height:38px}.avatar{left:296px;top:58px;width:58px;height:60px;border-radius:50%}.refresh{left:328px;top:98px;width:30px;height:27px;border-radius:50%}.heart-metric{left:18px;top:480px;width:157px;height:79px;border-radius:22px}.skin-metric{left:199px;top:480px;width:157px;height:79px;border-radius:22px}.records-more{left:295px;top:602px;width:47px;height:32px}.record-time{top:645px;width:48px;height:74px;border-radius:12px}.record-highlight{position:absolute;top:645px;width:48px;height:74px;pointer-events:none;border:2px solid #ffcb45;border-radius:12px;background:#ffcb4510}.tip{top:792px;height:143px;border-radius:18px}.tip-a{left:37px;width:93px}.tip-b{left:141px;width:94px}.tip-c{left:246px;width:94px}.community{left:37px;top:951px;width:143px;height:41px}.expert{left:191px;top:951px;width:146px;height:41px}.detail-link{left:45px;width:136px;height:45px}.detail-link.right{left:203px;width:136px}.dialog-backdrop{position:absolute;inset:0;z-index:20;background:#0005;display:flex;align-items:flex-end;padding:12px}.dialog-backdrop[hidden]{display:none}.dialog{background:#fff;border-radius:8px;width:100%;padding:22px 20px 20px;max-height:88%;overflow:auto;box-shadow:0 8px 40px #0003}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.dialog-head h2{margin:0;font-size:20px;line-height:1.4}.icon-close{width:32px;height:32px;flex:none;border:0;background:#f3f3f3;border-radius:50%;font-size:24px;line-height:24px;color:#666}.dialog p{font-size:14px;line-height:1.8;color:#555;margin:12px 0}.dialog label{font-size:14px;display:block}.dialog textarea{display:block;width:100%;border:1px solid #ddd;border-radius:6px;padding:12px;resize:vertical;min-height:100px;margin-top:16px;line-height:1.6}.primary{width:100%;border:0;border-radius:30px;background:#ffcb45;padding:13px 15px;color:#202020;font-weight:bold;font-size:16px;margin-top:20px}.mood-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.mood-option{border:1px solid transparent;background:#f6f6f6;border-radius:8px;padding:9px 2px;color:#555;font-size:12px}.mood-option img{width:38px;height:38px;display:block;margin:0 auto 6px}.mood-option[aria-pressed=true]{border-color:#efb318;background:#fff7db}.setting-row{display:flex!important;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid #eee;gap:12px}.setting-row input{width:20px;height:20px;accent-color:#e7ad13}.history-list{list-style:none;padding:0;margin:0}.history-list li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid #eee;align-items:center;font-size:14px}.history-list img{width:36px;height:36px}.history-list time{min-width:45px;color:#777}.history-list small{display:block;color:#999;margin-top:4px}.toast{position:absolute;bottom:22px;left:35px;right:35px;z-index:30;border-radius:8px;background:#333e;color:white;font-size:14px;line-height:1.6;padding:10px 14px;text-align:center;pointer-events:none;transition:opacity .2s}.toast[hidden]{display:none}.avatar-preview{display:block;width:84px;height:84px;border-radius:50%;margin:0 auto 16px}.empty{color:#999;text-align:center;font-size:13px}.setting-note{font-size:12px!important;color:#999!important}.secondary{display:block;width:100%;border:1px solid #e5e5e5;background:#fff;border-radius:6px;margin-top:18px;padding:11px;color:#777;font-size:14px}.dialog-in{animation:sheet-in .22s ease-out}@keyframes sheet-in{from{transform:translateY(24px);opacity:0}to{transform:translateY(0);opacity:1}}@media(min-width:600px){body{padding:24px 0}#app{border-radius:12px;max-height:calc(100dvh - 48px)}}@media(prefers-reduced-motion:reduce){.guide-track{scroll-behavior:auto}.emotion-area.poke video,.dialog-in{animation:none}}
+.guide-dot[data-page="0"]{left:37%}.guide-dot[data-page="1"]{left:45.5%}.guide-dot[data-page="2"]{left:54%}
+.mood-value{opacity:0}
+.page-screen{overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;background:#fff}.page-screen::-webkit-scrollbar{display:none}.page-canvas{position:relative;width:375px;min-height:812px;transform-origin:top left}.page-art{display:block;width:375px;height:812px;pointer-events:none;user-select:none}.page-back{left:9px;top:60px;width:30px;height:32px}.page-search{left:332px;top:60px;width:31px;height:34px}.page-confirm{left:81px;top:725px;width:214px;height:66px;border-radius:40px}.home-avatar-overlay{position:absolute;left:296px;top:58px;width:58px;height:58px;border-radius:50%;pointer-events:none}.home-avatar-overlay[hidden]{display:none}.perspective-grid{position:absolute;left:35px;top:121px;width:302px;display:grid;grid-template-columns:repeat(4,70px);column-gap:8px;row-gap:22px;background:#fff;padding-bottom:6px}.perspective-choice{width:70px;height:92px;border:0;background:#fff;padding:4px;color:#111;font: bold 13px SimSun,serif;line-height:22px;display:flex;flex-direction:column;align-items:center;gap:8px}.perspective-choice img{display:block;width:62px;height:62px;border-radius:50%;flex:none}.perspective-choice[aria-pressed=true] img{outline:4px solid #ffcb45;outline-offset:0}.custom-plus{width:62px;height:62px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#eee;font-family:Arial,sans-serif;font-size:45px;font-weight:normal;line-height:1}.perspective-choice:last-child{color:#777}.identity-grid{position:absolute;left:50px;top:152px;display:grid;grid-template-columns:repeat(3,85px);gap:15px 14px;background:#fff}.identity-choice{height:33px;border:0;background:#eee;border-radius:10px;font: bold 13px SimSun,serif;padding:0 5px;color:#111;min-width:0}.identity-choice[aria-pressed=true]{background:#ffcb45}.identity-choice.custom-identity{background:#fff;border:1px solid #ddd}.identity-choice.custom-identity[aria-pressed=true]{border-color:#ffcb45}.identity-grid input{width:85px;height:33px;border:1px solid #ffcb45;border-radius:10px;background:#fff;padding:0 7px;font:13px SimSun,serif;outline:none}.avatar-grid{position:absolute;left:39px;top:370px;display:grid;grid-template-columns:repeat(4,62px);gap:19px 16px;background:#fff}.avatar-choice{position:relative;width:62px;height:62px;padding:0;border:0;background:transparent;border-radius:50%}.avatar-choice img{width:62px;height:62px;display:block;border-radius:50%;object-fit:cover}.avatar-choice[aria-pressed=true]:after{content:"";position:absolute;width:16px;height:16px;right:0;bottom:0;background:#ffcb45;border:3px solid white;border-radius:50%}.camera-choice{background:#eee;display:flex;align-items:center;justify-content:center}.camera-choice svg{width:28px;height:28px}.identity-toolbar{position:absolute;top:456px;left:3px;right:3px;height:40px;border-radius:23px;background:#eee;z-index:3;display:flex;padding:4px 5px;align-items:center;gap:5px}.identity-toolbar[hidden]{display:none}.identity-toolbar input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:14px;padding:0 12px;font-weight:bold}.identity-toolbar button{border:0;border-radius:22px;background:#ffcb45;width:73px;height:32px;font-size:14px;font-weight:bold}.keyboard{position:absolute;left:0;top:499px;width:375px;height:313px;background:#b8b8b8;z-index:2;color:#000;padding:6px 3px 0;touch-action:manipulation}.keyboard[hidden]{display:none}.suggestions{display:flex;justify-content:space-around;height:43px;align-items:center;font-family:Arial,sans-serif;font-size:16px}.suggestions span{width:33.33%;text-align:center}.suggestions span:first-child{background:#eceef0;border-radius:5px;padding:10px 0}.key-row{display:flex;gap:5px;margin-bottom:10px;justify-content:center}.key-row button{border:0;flex:1;max-width:32px;height:40px;border-radius:5px;background:#fafbfe;box-shadow:0 1px 0 #888;font:26px Arial,sans-serif;padding:0;color:#000}.key-row.middle{padding:0 20px}.key-row.lower{gap:7px}.key-row .wide-key{max-width:42px;font-size:16px}.key-row.bottom button{max-width:none;font-size:16px}.key-row.bottom .space-key{flex:2}.keyboard-bottom{height:49px;display:flex;align-items:center;justify-content:space-between;padding:0 15px}.keyboard-bottom button{border:0;background:none;padding:4px;color:#555;font-size:25px}.home-bar{position:absolute;bottom:6px;left:122px;width:132px;height:5px;background:#000;border-radius:6px}.editor-area{position:absolute;left:16px;top:105px;width:343px;height:622px;border:0;border-radius:11px;background:#f5f5f5;resize:none;padding:13px 12px;outline:none;font-size:17px;color:#555;line-height:1.7;box-shadow:none}.editor-area::placeholder{color:#aaa}.editor-area.typing{height:394px;border-radius:11px 11px 0 0}.editor-actions{position:absolute;left:16px;right:16px;bottom:21px;display:flex;justify-content:flex-end}.editor-actions button{border:0;border-radius:28px;background:#ffcb45;padding:10px 25px;font-weight:bold;font-size:16px}.editor-actions[hidden]{display:none}.diary-page-content{min-height:940px}.diary-text-continuation{padding:0 16px 90px;margin:0;background:#fff;font-family:KaiTi,STKaiti,serif;color:#aaa;font-size:17px;line-height:1.6;white-space:pre-wrap}.diary-new{left:330px;top:699px;width:39px;height:40px;border-radius:50%;background:#ffa52e;border:2px solid white;box-shadow:0 3px 8px #0002;color:#fff;font:38px Arial;line-height:34px}.diary-custom-card{position:absolute;left:16px;right:16px;top:105px;min-height:640px;background:#fff}.diary-custom-card[hidden]{display:none}.diary-custom-card img{width:100%;height:255px;object-fit:cover;border-radius:16px}.diary-meta{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;color:#dc8100;font-weight:bold;margin:28px 0 23px}.diary-meta strong{font-size:15px;color:#333}.diary-custom-card p{font-family:KaiTi,STKaiti,serif;font-size:17px;line-height:1.6;color:#999;white-space:pre-wrap;overflow-wrap:anywhere}.search-top{position:absolute;left:59px;top:53px;width:297px;height:40px;background:#eee;border-radius:5px;display:flex;align-items:center}.search-top input{min-width:0;flex:1;border:0;background:transparent;outline:none;font-size:13px;padding:0 12px;font-weight:bold;color:#555;height:100%}.search-top input::placeholder{color:#aaa}.search-clear{width:38px;height:40px;border:0;background:transparent;color:#aaa;font-size:27px;font-weight:normal;padding:0}.search-content{position:absolute;left:16px;right:19px;top:111px;background:#fff;min-height:380px}.search-heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 13px}.search-heading h2{font-size:11px;margin:0;color:#111}.trash-button{border:0;background:transparent;width:17px;height:17px;padding:0;color:#111}.trash-button svg{width:15px;height:15px}.search-tags{display:flex;flex-wrap:wrap;gap:7px 14px;margin-bottom:15px}.search-tag{display:flex;align-items:center;background:#eee;color:#aaa;font-family:SimSun,serif;font-size:10px;line-height:1.5}.search-tag button{border:0;background:none;color:inherit;font:inherit;padding:7px 6px}.search-tag .remove-tag{color:#ccb875;font:15px Arial;padding:5px 6px}.search-related{border-top:1px solid #eee;padding-top:14px;margin-top:14px}.search-results{padding-top:4px}.search-result{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #eee;background:#fff;padding:12px 0;color:#555;font-size:13px;line-height:1.7}.search-result strong{display:block;color:#d58000}.search-results p{font-size:13px;color:#999;line-height:1.7}.settings-switch{position:absolute;left:303px;top:175px;width:46px;height:22px;border-radius:14px;background:#d5d5d5;appearance:none;cursor:pointer;margin:0;outline-offset:3px;border:0}.settings-switch:after{content:"";position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s}.settings-switch:checked{background:#ffcb45}.settings-switch:checked:after{transform:translateX(24px)}.settings-hit{left:25px;width:325px;height:34px}.logout-hit{left:81px;top:703px;width:214px;height:66px;border-radius:40px}.dialog-input{display:block;width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:6px;margin-top:10px;font-size:14px}.history-canvas{background:white}.history-header-art{display:block;width:375px;height:105px;object-fit:cover;object-position:top}.history-title{position:absolute;left:72px;top:65px;width:230px;text-align:center;margin:0;font-size:20px;background:#fff}.history-body{padding:15px 20px 30px}.history-body h3{font-size:13px;font-weight:normal;color:#999;margin:20px 0 8px}.history-row{width:100%;border:0;border-bottom:1px solid #eee;background:white;display:flex;align-items:center;gap:12px;padding:14px 0;text-align:left;color:#444}.history-row img{width:33px;height:33px}.history-row span{font-size:14px;flex:1;min-width:0}.history-row small{display:block;font-size:12px;color:#999;line-height:1.6;overflow-wrap:anywhere}.history-row time{font-size:12px;color:#999}.dark .page-art,.dark .home-art,.dark .guide-art{filter:invert(.9) hue-rotate(180deg)}.dark .page-screen,.dark .page-canvas,.dark .perspective-grid,.dark .perspective-choice,.dark .identity-grid,.dark .avatar-grid,.dark .search-content,.dark .diary-custom-card,.dark .diary-text-continuation,.dark .history-row,.dark .history-title,.dark .dialog{background:#202020;color:#eee}.dark .search-result{background:#202020;color:#ccc}.dark .search-heading h2{color:#eee}.dark .identity-choice{background:#333;color:#eee}.dark .identity-choice[aria-pressed=true]{background:#ffcb45;color:#111}.dark .editor-area{background:#303030;color:#ddd}.dark .diary-meta strong{color:#ddd}
+#editorPage .page-art,#searchPage .page-art{clip-path:inset(0 0 313px 0)}
+.perspective-grid{row-gap:18px}.editor-area:not(.typing){height:622px}
+.diary-page-content{min-height:812px}
+.diary-page-content .diary-new{position:absolute;left:329px;top:702px;width:39px;height:39px;border:0;background:transparent;box-shadow:none;margin:0}
+.diary-new span{display:none}
+.diary-page-content.has-entry .page-art{clip-path:inset(0 0 707px 0)}
+.diary-page-content.has-entry .diary-new{background:#ffa52e;border:2px solid #fff;box-shadow:0 3px 8px #0002;color:#fff}
+.diary-page-content.has-entry .diary-new span{display:block;line-height:33px}
+.diary-page-content.has-entry .diary-custom-card{min-height:707px}
+#homeAvatar{z-index:1}
+.custom-plus{flex:none;color:#000}
+.home-refresh-overlay{position:absolute;z-index:2;left:329px;top:97px;width:30px;height:27px;display:block;pointer-events:none}
+.home-refresh-overlay svg{display:block;width:100%;height:100%}
+.avatar{z-index:3}
+.refresh{z-index:4}
+.diary-scroll{height:100%;width:100%}
+.diary-reference{position:relative;margin-top:-387px;padding:10px 16px 90px;color:#aaa;background:#fff;font:17px/1.4 KaiTi,STKaiti,serif;letter-spacing:1px}
+.diary-reference p{margin:0;text-indent:2em}
+.diary-page-content.has-entry .diary-reference{display:none}
+#diaryPage>.diary-new{position:absolute;z-index:5;left:auto;top:auto;right:6px;bottom:70px;width:40px;height:40px;margin:0;padding:2px;border:2px solid #fff;border-radius:50%;background:#ffa52e;color:#fff;box-shadow:0 3px 8px #0004;display:flex;align-items:center;justify-content:center}
+#diaryPage>.diary-new svg{width:100%;height:100%;display:block}
+.dark .diary-reference{background:#202020}
+.identity-toolbar input{height:32px}
+.identity-choice.identity-editing{border-color:#ffcb45;text-align:left;position:relative}.identity-choice.identity-editing:after{content:"";position:absolute;left:7px;top:9px;width:1px;height:14px;background:#111;animation:caret-blink 1s steps(2) infinite}@keyframes caret-blink{to{opacity:0}}
+.suggestions span{font-size:17px}.keyboard-bottom{padding-top:13px}
+@media(pointer:coarse){.keyboard{display:none!important}.identity-toolbar{top:auto;bottom:8px}.editor-area.typing{height:600px}.editor-actions{display:flex!important}.search-content{min-height:600px}}
+.history-month-content{position:absolute;left:0;top:112px;width:375px;height:490px;background:#fff}
+.history-month-content h2{height:28px;margin:3px 0 10px;text-align:center;font-size:20px;font-weight:700;line-height:28px;color:#333}
+.history-weekdays,.calendar-weekdays{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-family:SimSun,serif;font-weight:bold}
+.history-weekdays{margin:0 21px;height:31px;align-items:start;font-size:17px;line-height:28px}
+.history-days{display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:85px;margin:0 21px}
+.history-day{position:relative;width:44px;height:100%;justify-self:center;border:0;padding:0;background:transparent;color:#000;font-family:SimSun,serif;text-align:center;border-radius:10px;overflow:visible}
+.history-day.today{background:#f3f3f3}
+.history-day .day-number{position:absolute;top:0;left:0;width:100%;font-size:17px;font-weight:bold;line-height:23px}
+.history-day img{position:absolute;z-index:1;left:50%;top:29px;width:38px;height:38px;transform:translateX(-50%);object-fit:contain;transition:width .15s,height .15s,top .15s}
+.history-day[aria-pressed=true] img{top:23px;width:48px;height:48px}
+.diary-dot{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:7px;height:7px;background:#000;border-radius:50%}
+.history-days.six-rows .history-day img{top:25px;width:32px;height:32px}
+.history-days.six-rows .history-day[aria-pressed=true] img{top:21px;width:40px;height:40px}
+.history-days.six-rows .diary-dot{bottom:1px}
+.history-date-line{position:absolute;left:24px;right:24px;top:604px;height:23px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:#444;font:bold 14px KaiTi,STKaiti,SimSun,serif}
+.history-reminder{position:absolute;left:23px;right:23px;top:628px;min-height:104px;max-height:190px;height:auto;display:flex;flex-direction:column;overflow:hidden;background:#f3f3f3;border-radius:20px;padding:12px 14px 9px;color:#333}
+.history-reminder h3{font-size:13px;margin:0 0 8px;font-weight:800;line-height:17px}
+.history-reminder #historyReminder{min-height:0;flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-y}
+.history-reminder #historyReminder::-webkit-scrollbar{display:none}
+.history-reminder p{font:11px/20px SimSun,serif;margin:0;color:#333;overflow-wrap:anywhere}
+.history-reminder strong{font-weight:bold;font-size:14px;color:#e32600}
+.history-art-button-mask{position:absolute;z-index:1;left:0;top:735px;width:375px;height:77px;background:#fff;pointer-events:none}
+.history-view-diary{position:absolute;z-index:2;left:80px;top:746px;width:215px;height:52px;border:0;border-radius:30px;background:#ffcb45;color:#111;display:flex;align-items:center;justify-content:center;gap:10px;font:bold 24px "Microsoft YaHei",sans-serif;transition:top .12s ease;padding:0}
+.history-view-diary svg{width:28px;height:28px;flex:none}
+.history-view-diary:disabled:after{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(255,255,255,.58);pointer-events:none}
+.history-calendar-backdrop{position:absolute;inset:0;z-index:15;background:#0008;display:flex;justify-content:center;align-items:flex-start;padding-top:190px}
+.history-calendar-backdrop[hidden]{display:none}
+.history-calendar-sheet{width:347px;height:434px;background:#fff;border-radius:13px;padding:24px 32px;box-shadow:0 8px 18px #0002}
+.calendar-heading{height:40px;display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 12px}
+.calendar-heading label{display:block;height:40px}
+.calendar-heading select,.calendar-heading input{border:0;outline-offset:2px;height:40px;padding:0;text-align:center;appearance:none;color:#222;font:15px Arial,sans-serif;background:transparent}
+.calendar-heading select{width:40px;background:#fafafa;color:#ffcb45;border-radius:8px;text-align-last:center}
+.calendar-heading input{width:59px;-moz-appearance:textfield}
+.calendar-heading input::-webkit-inner-spin-button{appearance:none}
+.calendar-nav{border:0;background:transparent;padding:0;width:24px;height:32px;font:24px Arial;color:#aaa}
+.calendar-weekdays{height:40px;align-items:start;line-height:32px;font-size:14px;font-weight:normal}
+.calendar-days{display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(6,40px);height:240px}
+.calendar-day{border:0;background:transparent;color:#222;width:40px;height:40px;justify-self:center;border-radius:50%;font:14px Arial,sans-serif;padding:0}
+.calendar-day.other-month{color:#aaa}
+.calendar-day[aria-pressed=true]{background:#ffcb45;color:#111}
+.calendar-actions{display:flex;gap:8px;margin:20px 0 0}
+.calendar-actions button{border:0;background:#fafafa;height:40px;flex:1;min-width:0;border-radius:8px;font:15px SimSun,serif}
+.calendar-actions button:last-child{background:#ffcb45;box-shadow:0 5px 10px #0003}
+.dark .history-month-content,.dark .history-date-line,.dark .history-calendar-sheet{background:#202020;color:#eee}
+.dark .history-month-content h2,.dark .history-day,.dark .calendar-day,.dark .calendar-heading input{color:#eee}
+.dark .history-day.today,.dark .history-reminder{background:#333;color:#eee}
+.dark .history-reminder p{color:#ddd}
+@media(prefers-reduced-motion:reduce){.history-day img{transition:none}}
+.tip-overlay{position:absolute;inset:0;width:375px;height:1168px;z-index:40;background:#000;overflow:visible}
+.tip-overlay[hidden]{display:none}
+.tip-overlay>img{display:block;width:375px;height:1168px;object-fit:fill;pointer-events:none;user-select:none}
+.tip-overlay-close{position:absolute;left:146px;top:820px;width:84px;height:84px;border:0;border-radius:50%;background:transparent;color:transparent;padding:0;cursor:pointer}
+.tip-overlay-close:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.community-art{display:block;width:375px;height:auto;pointer-events:none;user-select:none}
+.community-tabs{position:absolute;left:0;top:190px;width:375px;height:68px;display:flex}
+.community-tabs .hit{position:relative;flex:1;height:100%;border-radius:0}
+.community-post-hit{left:10px;width:355px;border-radius:0}
+.post-scroll{height:calc(100% - 55px);overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;padding-bottom:0}
+.post-scroll::-webkit-scrollbar{display:none}
+.post-canvas{min-height:794px;background:#fff}
+.post-art{display:block;width:375px;height:1146px;object-fit:fill;pointer-events:none}
+.post-art[hidden]{display:none}
+.post-follow{left:305px;top:110px;width:54px;height:26px;border-radius:15px;color:#ff9e00;font-size:12px;font-weight:bold}
+.post-follow[aria-pressed=true]{background:#fff;border:1px solid #ffad00}
+.post-follow:not(:empty){background:#fff;border:1px solid #ffad00}
+.post-bottom{position:absolute;left:0;right:0;bottom:0;background:#fff;z-index:5;height:55px;border-top:1px solid #eee;display:flex}
+.post-bottom .hit{position:relative;flex:1;height:100%;border-radius:0;display:flex;align-items:center;justify-content:center;gap:13px;background:#fff;color:#aaa;font:16px SimSun,serif}
+.post-bottom .hit+.hit:before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:1px;background:#ddd}
+.post-bottom svg{width:24px;height:24px;flex:none}
+.other-post{position:absolute;left:0;top:0;width:375px;background:#fff;min-height:794px}
+.other-post[hidden]{display:none}
+.other-post .post-header{display:block;width:375px;height:100px}
+.other-post .post-source{display:block;width:375px;height:auto;margin-top:5px;pointer-events:none}
+.other-post .post-sharing{display:block;width:375px;height:62px;margin:14px 0 12px}
+.other-post .post-comments-heading{border-top:5px solid #f4f4f4;padding:22px 16px 12px;font:13px SimSun,serif;color:#aaa}
+.other-post .post-empty{padding:20px;text-align:center;color:#aaa;font-size:13px}
+.post-comment-list{position:relative;background:white;padding:20px 16px 45px;margin-top:8px}
+.post-comment-list[hidden]{display:none}
+.post-local-comment{padding:15px 0;border-bottom:1px solid #eee;font:13px/1.8 SimSun,serif;overflow-wrap:anywhere;color:#555}
+.post-local-comment strong{display:block;color:#ed6600;font:700 14px/1.8 'Microsoft YaHei',sans-serif}
+.community-search-results{display:grid;gap:0;margin-top:12px}
+.community-search-result{border:0;border-bottom:1px solid #eee;background:white;text-align:left;padding:14px 0;font-size:13px;line-height:1.6;color:#555}
+.community-search-result strong{display:block;color:#333;margin-bottom:5px}
+.dark .post-canvas,.dark .other-post,.dark .post-comment-list{background:#202020;color:#ddd}
+.dark .community-art,.dark .post-art,.dark .post-bottom img,.dark .post-source,.dark .post-header,.dark .post-sharing{filter:invert(.9) hue-rotate(180deg)}
+.community-like{position:absolute;left:303px;width:62px;height:34px;z-index:2;border:0;padding:0 6px 0 3px;display:flex;align-items:center;justify-content:flex-start;gap:4px;background:#fff;color:#aaa;font:14px 'Times New Roman',serif}
+.community-like svg{width:16px;height:17px;flex:none}
+.community-like[aria-pressed=true],.post-summary-like[aria-pressed=true],.post-bottom #postLike[aria-pressed=true]{color:#ffcb45}
+.post-bottom #postLike{color:#aaa;background:#fff}
+.post-bottom #postLike[aria-pressed=true]{color:#ffcb45}
+.post-summary-like{border:0;background:#fff;color:#aaa;font:13px 'Times New Roman',serif;padding:0;cursor:pointer}
+.post-comments-heading .post-summary-like{float:right}
+.dark .community-like,.dark .post-summary-like,.dark .post-bottom #postLike{background:#202020}
+.expert-canvas{height:812px;min-height:0;background:#fff;overflow:hidden}
+.expert-art{clip-path:inset(0 0 80px 0)}
+.expert-canvas.typing .expert-art{clip-path:inset(0 0 374px 0)}
+.expert-canvas.has-messages .expert-art{clip-path:inset(0 0 374px 0)}
+.expert-composer{position:absolute;left:0;bottom:18px;width:375px;height:56px;margin:0;background:#fff;z-index:3}
+.expert-composer>img{display:block;width:375px;height:56px;pointer-events:none}
+.expert-composer input{position:absolute;left:17px;top:8px;width:293px;height:40px;padding:0;border:0;outline:none;background:#efefef;color:#444;font:14px 'Microsoft YaHei',sans-serif}
+.expert-composer input::placeholder{font-size:16px;font-weight:700;color:#888}
+.expert-send{left:320px;top:5px;width:46px;height:46px;border-radius:50%}
+.expert-canvas.typing .expert-composer{bottom:318px}
+.expert-keyboard{top:auto;bottom:0;background:#b8b8b8 url('./media/embedded-1ac95eddb2e419bd4ac1fc06df85a31f8fce22b12d13259a185c7ba63308261c.webp') center/100% 100% no-repeat}
+.expert-keyboard .suggestions,.expert-keyboard .keyboard-bottom,.expert-keyboard .home-bar{visibility:hidden}
+.expert-keyboard .key-row button{background:transparent;box-shadow:none;color:transparent}
+.expert-keyboard .key-row button:focus-visible{outline:2px solid #986500}
+.expert-keyboard .keyboard-bottom button[data-key=done]{visibility:visible;color:transparent;position:absolute;right:3px;bottom:4px;width:45px;height:40px}
+.expert-messages{position:absolute;left:0;right:0;top:350px;bottom:84px;overflow-y:auto;background:transparent;scrollbar-width:none;overscroll-behavior:contain}
+.expert-messages[hidden]{display:none}
+.expert-canvas.typing .expert-messages{top:338px;bottom:384px}
+.expert-thread{display:none}
+.expert-user-row{display:flex;align-items:flex-start;justify-content:flex-end;gap:7px;margin:14px 17px 18px 75px}
+.expert-user-row p{margin:0;padding:12px 14px;background:#ffdc80;color:#555;border-radius:16px 0 16px 16px;font:12px/1.8 'Microsoft YaHei',sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;max-width:228px;min-width:35px}
+.expert-user-row img{width:48px;height:48px;border-radius:50%;flex:none}
+.dark .expert-canvas,.dark .expert-messages{background:#202020}
+.dark .expert-composer>img{filter:invert(.9) hue-rotate(180deg)}
+@media(pointer:coarse){.expert-canvas.typing .expert-composer{bottom:18px}.expert-canvas.typing .expert-messages{bottom:84px}}
+.comment-like-overlay{position:absolute;inset:0;pointer-events:none}
+.comment-like-overlay[hidden]{display:none}
+.comment-like-overlay button,.local-comment-like{display:flex;align-items:center;justify-content:center;gap:3px;border:0;background:#fff;color:#aaa;font:12px 'Times New Roman',serif;padding:0;pointer-events:auto}
+.comment-like-overlay button{position:absolute;left:328px;width:32px;height:28px}
+.comment-like-overlay svg,.local-comment-like svg{width:13px;height:14px;flex:none}
+.comment-like-overlay button[aria-pressed=true],.local-comment-like[aria-pressed=true]{color:#ffcb45}
+.post-local-comment{position:relative;padding-bottom:42px}
+.local-comment-like{position:absolute;right:0;bottom:7px;min-width:36px;height:28px}
+.dark .post-bottom,.dark .post-bottom .hit,.dark .comment-like-overlay button,.dark .local-comment-like{background:#202020}
+
+</style>
+</head>
+<body>
+<main id="app" aria-label="我的情绪压力球">
+ <section id="onboarding" class="screen" aria-label="欢迎引导">
+  <div class="guide-track" id="guideTrack" tabindex="0" aria-label="三页引导">
+   <article class="guide" aria-label="引导页一"><img class="guide-art" src="./media/embedded-2d89af658e3dfd7d40d27fc104df9b0934324744886af236ac4dd3d07e402454.png" alt="产后的妈妈通常会感到身体疲惫和情绪波动。"><button class="hit guide-advance" aria-label="下一页"></button><button class="hit guide-dot" data-page="0" aria-label="引导页一"></button><button class="hit guide-dot" data-page="1" aria-label="引导页二"></button><button class="hit guide-dot" data-page="2" aria-label="引导页三"></button></article>
+   <article class="guide" aria-label="引导页二"><img class="guide-art" src="./media/embedded-88a995f28291f709461d5d7a5db9709c458d4c27f62916fbca2103361a367651.png" alt="让笔尖成为温柔的港湾，写下你此刻所有的感受。"><button class="hit guide-advance" aria-label="下一页"></button><button class="hit guide-dot" data-page="0" aria-label="引导页一"></button><button class="hit guide-dot" data-page="1" aria-label="引导页二"></button><button class="hit guide-dot" data-page="2" aria-label="引导页三"></button></article>
+   <article class="guide" aria-label="引导页三"><img class="guide-art" src="./media/embedded-7d6d054506723ea04962367fef39350e9114db587311a3bfe25ae53feede4cf4.png" alt="开始您的情绪之旅，让我们携手前行，共创美好未来。"><button class="hit guide-dot" data-page="0" aria-label="引导页一"></button><button class="hit guide-dot" data-page="1" aria-label="引导页二"></button><button class="hit guide-dot" data-page="2" aria-label="引导页三"></button><button class="hit start" id="start" aria-label="立即体验"></button></article>
+  </div>
+ </section>
+ <section id="home" class="screen" hidden aria-label="首页">
+  <div class="home-content" id="homeContent">
+   <img class="home-art" src="./media/embedded-0a21b39385d1aadd5af2c9e746dfe94f3cc59ba65101148510f4b32ed58f0a5a.png" alt="我的情绪压力球。记录你的情绪变化。当前心情值70%，心率变异性100次/分，皮肤电导率0.3ms/cm。今日情绪记录、锦囊妙计、社区与专家。">
+   <div class="emotion-area" id="emotionArea"><video id="emotionVideo" src="./media/embedded-e8f2b740b0d45aa442a97e923c54524bafa40ecf774a1db0314b7fa7f52cd1fc.mp4" muted autoplay loop playsinline preload="auto" poster="./media/embedded-a9a668f1431340fbb514f5704d49442b4577a55935d611a37964e88a4261a5d1.png" aria-hidden="true"></video></div>
+   <img class="label label-heart" src="./media/embedded-a51b107af767c4a8a4235b606eebfbcbe45e3187d30b403c7f5d9a30537944d5.png" alt="心率数据升高"><img class="label label-skin" src="./media/embedded-6c9d8c51ecafebd8ac7d4afb7b62b4a7a3072b221196abfd23b17e25a6633a67.png" alt="皮肤电活动波动"><img class="label label-temp" src="./media/embedded-b3633f323c110d1effcd4bde5fdd58d85a43b087e43d191a6bec135f6b8998ea.png" alt="体温正常">
+   <button class="hit ball-touch" id="ballTouch" aria-label="和情绪球互动"></button>
+   <output class="mood-value" id="moodValue" aria-label="当前心情值">70<small>%</small></output>
+   <button class="hit edit" data-action="record" aria-label="心情日记" title="心情日记"></button>
+   <button class="hit settings" data-action="settings" aria-label="设置" title="设置"></button>
+   <img id="homeAvatar" class="home-avatar-overlay" hidden alt="当前视角头像">
+   <span class="home-refresh-overlay" aria-hidden="true"><svg viewBox="0 0 30 27"><circle cx="15" cy="13.5" r="12" fill="#fff" stroke="#f4d477" stroke-width="1.15"/><path d="M20.5 11.5a6.7 6.7 0 0 0-11.7-3L7.3 10M7.3 5.9V10h4.1M9.5 15.5a6.7 6.7 0 0 0 11.7 3l1.5-1.5m0 4.1V17h-4.1" fill="none" stroke="#333" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" transform="translate(4.5 4.05) scale(.7)"/></svg></span>
+   <button class="hit avatar" data-action="profile" aria-label="视角转换" title="视角转换"></button>
+   <button class="hit refresh" data-action="refresh" aria-label="刷新情绪状态" title="刷新"></button>
+   <button class="hit heart-metric" data-action="heart" aria-label="查看心率变异性"></button>
+   <button class="hit skin-metric" data-action="skin" aria-label="查看皮肤电导率"></button>
+   <button class="hit records-more" data-action="history" aria-label="更多情绪记录"></button>
+   <button class="hit record-time" style="left:31px" data-time="0" aria-label="8点 开心"></button>
+   <button class="hit record-time" style="left:82px" data-time="1" aria-label="10点 紧张"></button>
+   <button class="hit record-time" style="left:135px" data-time="2" aria-label="12点 生气"></button>
+   <button class="hit record-time" style="left:188px" data-time="3" aria-label="14点 平静"></button>
+   <button class="hit record-time" style="left:243px" data-time="4" aria-label="16点 紧张"></button>
+   <button class="hit record-time" style="left:295px" data-time="5" aria-label="18点 开心"></button>
+   <div class="record-highlight" id="recordHighlight" hidden></div>
+   <button class="hit tip tip-a" data-action="tipA" aria-label="锦囊妙计A"></button>
+   <button class="hit tip tip-b" data-action="tipB" aria-label="锦囊妙计B"></button>
+   <button class="hit tip tip-c" data-action="tipC" aria-label="锦囊妙计C"></button>
+   <button class="hit community" data-action="community" aria-label="社区"></button>
+   <button class="hit expert" data-action="expert" aria-label="专家"></button>
+   <button class="hit detail-link" style="top:1002px" data-action="support" aria-label="加入孕产妇支持群组"></button>
+   <button class="hit detail-link" style="top:1050px" data-action="education" aria-label="在线咨询和健康教育"></button>
+   <button class="hit detail-link right" style="top:1002px" data-action="lifestyle" aria-label="生活方式指导"></button>
+   <button class="hit detail-link right" style="top:1050px" data-action="education" aria-label="专家健康教育"></button>
+   <div class="tip-overlay" id="tipOverlay" hidden role="dialog" aria-modal="true" aria-label="锦囊妙计"><img id="tipOverlayImage" alt="锦囊妙计内容"><button class="tip-overlay-close" id="tipOverlayClose" aria-label="关闭锦囊妙计">关闭</button></div>
+  </div>
+ </section>
+ <section class="screen" id="expertPage" hidden aria-label="专家问诊页面"><div class="page-canvas expert-canvas" id="expertCanvas"><img class="page-art expert-art" id="expertArt" src="./media/embedded-17c29732b90816632abaf6f47b186ed0dcd94f6e42032ba05b5e6a802b3e8e42.png" alt="专家问诊：李慧敏，副主任医师，从业15年，已认证。医生介绍和问诊记录"><h1 class="sr-only">专家问诊</h1><button class="hit page-back" id="expertBack" aria-label="返回首页"></button><div class="expert-messages" id="expertMessages" role="log" aria-label="问诊消息" hidden><div id="expertNewMessages" aria-live="polite"></div></div><form class="expert-composer" id="expertForm"><img src="./media/embedded-3394bfc40085de02d9f92c8f868cf121b18c2aab91e323059e0f78f65e146cac.webp" alt=""><input id="expertInput" type="text" placeholder="说点什么吧……" aria-label="问诊消息内容" autocomplete="off" maxlength="2000"><button class="hit expert-send" id="expertSend" type="submit" aria-label="发送问诊消息"></button></form><div class="keyboard expert-keyboard" id="expertKeyboard" hidden aria-label="问诊输入键盘"></div></div></section>
+<section class="screen page-screen" id="communityPage" hidden aria-label="社区页面"><div class="page-canvas community-canvas"><img id="communityArt" class="community-art" src="./media/embedded-3c363dd61319f86474ba8a18b9ab97ad2bff00e6471d6046d5ec80a83e3631a6.webp" alt="社区热门帖子"><h1 class="sr-only">社区</h1><button class="hit page-back" data-back aria-label="返回首页"></button><button class="hit page-search" id="communitySearch" aria-label="搜索社区"></button><div class="community-tabs" role="tablist" aria-label="社区分类"><button class="hit" role="tab" data-community-tab="0" aria-label="热门" aria-selected="true"></button><button class="hit" role="tab" data-community-tab="1" aria-label="实时" aria-selected="false"></button><button class="hit" role="tab" data-community-tab="2" aria-label="同城" aria-selected="false"></button></div><div id="communityPosts"></div></div></section>
+<section class="screen" id="postPage" hidden aria-label="帖子详情页面"><div class="post-scroll" id="postScroll"><div class="page-canvas post-canvas"><img id="postArt" class="post-art" src="./media/embedded-6cae8d433581215af2ef48dc819704b44d52e1b4ca3162e5e40008d979087076.webp" alt="希希的帖子正文和评论"><div id="otherPost" class="other-post" hidden></div><div id="commentLikeOverlay" class="comment-like-overlay" aria-label="评论点赞"><button data-comment-like="0" aria-label="点赞第1条评论"></button><button data-comment-like="1" aria-label="点赞第2条评论"></button><button data-comment-like="2" aria-label="点赞第3条评论"></button><button data-comment-like="3" aria-label="点赞第4条评论"></button><button data-comment-like="4" aria-label="点赞第5条评论"></button><button data-comment-like="5" aria-label="点赞第6条评论"></button></div><h1 class="sr-only" id="postTitle">帖子详情</h1><button class="hit page-back" data-back aria-label="返回社区"></button><button class="hit post-follow" id="postFollow" aria-label="关注作者" aria-pressed="false"></button><div id="postCommentList" class="post-comment-list" hidden></div></div></div><div class="post-bottom"><button class="hit" id="postShare" aria-label="转发帖子"></button><button class="hit" id="postComment" aria-label="评论帖子"></button><button class="hit" id="postLike" aria-label="点赞帖子" aria-pressed="false"></button></div></section>
+<section class="screen page-screen" id="perspectivePage" hidden aria-label="视角转换页面"><div class="page-canvas"><img class="page-art" src="./media/embedded-8d9f5aa9b1668b1bd11c66571e7d2d4eed4b2d2e6e7956a8e753bcbdabbc7c1d.png" alt="视角转换"><button class="hit page-back" data-back aria-label="返回首页"></button><div id="perspectiveGrid" class="perspective-grid"></div><button class="hit page-confirm" id="confirmPerspective" aria-label="确认视角"></button></div></section>
+<section class="screen page-screen" id="customPage" hidden aria-label="自定义视角页面"><div class="page-canvas"><img class="page-art" src="./media/embedded-b6938c54fcc4ea85a3f15a3018d7316943e75a2ebef3b91d7c4601c6d635c544.png" alt="自定义身份和头像"><button class="hit page-back" data-back aria-label="返回视角转换"></button><div id="identityGrid" class="identity-grid"></div><div id="avatarGrid" class="avatar-grid"></div><input id="avatarUpload" type="file" accept="image/*" class="sr-only" tabindex="-1" aria-label="上传头像"><div id="identityToolbar" class="identity-toolbar" hidden><input id="identityText" placeholder="输入身份……" maxlength="8" aria-label="输入身份"><button id="confirmIdentity">确认</button></div><div class="keyboard" id="customKeyboard" hidden></div><button class="hit page-confirm" id="confirmCustom" aria-label="确认自定义视角"></button></div></section>
+<section class="screen" id="diaryPage" hidden aria-label="心情日记页面"><div class="page-screen diary-scroll" id="diaryScroll"><div class="page-canvas diary-page-content"><img class="page-art" src="./media/embedded-51e83eac2df9e07c74156c0d64b241dfc53397ad6e5369bf0cab05a884302b2c.png" alt="心情日记，四川省成都市，2026年4月21日，星期三，晴"><article class="diary-reference" aria-label="日记正文"><p>今天的心情有点复杂，早上醒来时感觉头痛，心里有些烦躁。宝宝已经动了好几次了，感觉他/她在肚子里小小的动作，让我突然有些开心。可是，随着时间的推移，累积的压力和焦虑又涌了上来。</p><p>我开始担心自己的身体状况。最近几天，总是觉得自己有些力不从心，尤其是做完一点家务后，感觉就像是走了很长一段路，浑身疲惫。朋友们都在说要好好休息，但我总是觉得自己还有好多事情没做完，害怕等到宝宝出生了会更忙，或者自己恢复得不够好。</p><p>下午去医院做了产检，医生说一切正常，这让我松了口气。看着屏幕上的宝宝，我感到无比温暖和安慰。可是，走出医院的第一次感受到胎动是在一个安静的午后，仿佛蝴蝶用翅膀轻叩手心。从那以后，我每天最期待的就是和你“对话”：爸爸讲故事时你调皮地踢他手掌，我吃冰淇淋时你欢快地翻滚34。孕中期的阳光似乎格外透亮，我穿着宽松的孕妇裙和朋友们散步，她们笑说我有种“柔软的辉光”。虽然腰背偶尔酸痛，夜里要垫三个枕头才能翻身，但摸着肚皮上你顶起的小鼓包，所有不适都成了甜蜜的勋章。</p></article><button class="hit page-back" data-back aria-label="返回首页"></button><button class="hit page-search" id="diarySearch" aria-label="搜索日记"></button><div id="diaryCustomCard" class="diary-custom-card" hidden></div></div></div><button class="diary-new diary-floating" id="newDiary" aria-label="添加日记"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5v22M5 16h22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></section>
+<section class="screen page-screen" id="editorPage" hidden aria-label="编辑心情日记"><div class="page-canvas"><img class="page-art" src="./media/embedded-06747b525d29e17b6e3276defceb24abfaf56efc2e8aefe285b689dd973e507a.png" alt="心情日记"><button class="hit page-back" id="editorBack" aria-label="保存并返回日记"></button><button class="hit page-search" id="editorSearch" aria-label="搜索日记"></button><textarea id="diaryInput" class="editor-area typing" placeholder="待添加..." aria-label="日记内容" maxlength="10000"></textarea><div class="editor-actions" id="editorActions" hidden><button id="saveDiary">保存</button></div><div class="keyboard" id="diaryKeyboard"></div></div></section>
+<section class="screen page-screen" id="searchPage" hidden aria-label="搜索页面"><div class="page-canvas"><img class="page-art" src="./media/embedded-d3da891dd79252a377fb3db216e629c639dcd95046265a9cc65f096578130689.png" alt="搜索记录和相关搜索"><button class="hit page-back" data-back aria-label="返回日记"></button><form class="search-top" id="searchForm"><input id="searchInput" type="search" autocomplete="off" placeholder="在此输入进行搜索" aria-label="搜索关键词"><button class="search-clear" id="clearSearch" type="button" aria-label="清空搜索框">×</button></form><div class="search-content" id="searchContent"></div><div class="keyboard" id="searchKeyboard"></div></div></section>
+<section class="screen page-screen" id="settingsPage" hidden aria-label="设置页面"><div class="page-canvas"><img class="page-art" src="./media/embedded-da0d4572d53482c35d6cf151a4252061efd07181988595898c8c8cf28ae906eb.png" alt="设置，常用设置，其他设置"><button class="hit page-back" data-back aria-label="返回首页"></button><input class="settings-switch" id="darkMode" type="checkbox" aria-label="深色模式"><button class="hit settings-hit" style="top:222px" data-setting="account" aria-label="账号管理"></button><button class="hit settings-hit" style="top:258px" data-setting="privacy" aria-label="隐私与通知"></button><button class="hit settings-hit" style="top:311px" data-setting="unbind" aria-label="解除绑定"></button><button class="hit settings-hit" style="top:346px" data-setting="device" aria-label="手环诊断"></button><button class="hit settings-hit" style="top:431px" data-setting="password" aria-label="密码设置"></button><button class="hit settings-hit" style="top:466px" data-setting="advertising" aria-label="广告设置"></button><button class="hit settings-hit" style="top:499px" data-setting="feedback" aria-label="帮助与反馈"></button><button class="hit settings-hit" style="top:532px" data-setting="general" aria-label="通用设置"></button><button class="hit logout-hit" id="logout" aria-label="退出登录"></button></div></section>
+<section class="screen page-screen" id="historyPage" hidden aria-label="历史记录页面"><div class="page-canvas history-canvas"><img class="page-art" src="./media/embedded-864f8f1dcd86343f794bac04ef57086faaaf3f1520482f5213d6c757bae6cf8b.png" alt=""><div class="history-art-button-mask" aria-hidden="true"></div><h1 class="sr-only">历史记录</h1><button class="hit page-back" data-back aria-label="返回首页"></button><button class="hit page-search" id="openCalendar" aria-label="打开日历" title="日历"></button><div class="history-month-content"><h2 id="historyMonth"></h2><div class="history-weekdays" aria-hidden="true"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div><div class="history-days" id="historyDays"></div></div><div class="history-date-line" id="historyDateLine"></div><div class="history-reminder" aria-live="polite"><h3>小诺提醒您</h3><div id="historyReminder"></div></div><button class="history-view-diary" id="historyViewDiary" aria-label="查看日记"><span>查看日记</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.8 9.95 14.05 6.2 3 17.25Zm17.7-10.2a1 1 0 0 0 0-1.4l-2.35-2.35a1 1 0 0 0-1.4 0l-1.83 1.83 3.75 3.75 1.83-1.83Z" fill="currentColor"/></svg></button><div class="history-calendar-backdrop" id="historyCalendar" hidden><section class="history-calendar-sheet" role="dialog" aria-modal="true" aria-label="选择日期"><div class="calendar-heading"><button class="calendar-nav" id="calendarPrev" aria-label="上个月" title="上个月">&#8249;</button><label><span class="sr-only">月份</span><select id="calendarMonth" aria-label="月份"></select></label><label><span class="sr-only">年份</span><input id="calendarYear" type="number" min="1900" max="2100" aria-label="年份"></label><button class="calendar-nav" id="calendarNext" aria-label="下个月" title="下个月">&#8250;</button></div><div class="calendar-weekdays" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div><div class="calendar-days" id="calendarDays"></div><div class="calendar-actions"><button id="calendarCancel">取消</button><button id="calendarConfirm">选中</button></div></section></div></div></section>
+
+ <div id="backdrop" class="dialog-backdrop" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog-head"><h2 id="dialogTitle"></h2><button class="icon-close" id="closeDialog" aria-label="关闭">×</button></div><div id="dialogBody"></div></section></div>
+ <div class="toast" id="toast" role="status" hidden></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const track=$('guideTrack'), home=$('home'), video=$('emotionVideo');
+const faces=['./media/embedded-8f74e7c2e2b3cc75627070f883d8f8fedd273e76f3dd874027933e101c56d8a2.png','./media/embedded-909a0db4a94d1d707a8f7f5bae9cf585850ba0b4c5d7c3d09ae82d1e1f8b9877.png','./media/embedded-35a1ffd9280554e92b07a5b7c2a9de7ca7e64b0a7cecd176ca58f2512f129ee7.png','./media/embedded-ba13f74b2bf4871ed87f0d10e659b725856ac134da6c6874921e31bbc46cf02d.png','./media/embedded-42c3f36cbbe5fb3e16a2fff8def707d92009500244f063bdcb916220bff29658.png'];
+const moodNames=['开心','紧张','生气','平静','疲惫'];
+let page=0, chosenMood=0, returnFocus=null, toastTimer;
+let saved=[];try{saved=JSON.parse(localStorage.getItem('emotion-records')||'[]');if(!Array.isArray(saved))saved=[]}catch{}
+let animate=true;try{animate=localStorage.getItem('emotion-animation')!=='off'}catch{}
+const reference=[['8:00',0],['10:00',1],['12:00',2],['14:00',3],['16:00',1],['18:00',0]];
+const descriptions={
+ support:['建立支持网络','产后妈妈可以建立一个支持网络，包括家人、朋友和同样经历产后恢复的其他妈妈。','和信任的人聊聊此刻的感受，也可以请家人帮忙照顾宝宝，为自己留出休息的时间。'],
+ selfcare:['进行自我关怀','产后妈妈应该确保有足够的时间进行自我关怀，包括充足的休息、健康的饮食和适度的运动。','今天，给自己安排一件轻松的小事：喝一杯水，听一首喜欢的歌，或安静休息片刻。'],
+ interests:['专注于个人兴趣','产后妈妈可以利用这段时间来专注于个人成长和兴趣，比如学习新技能、返回工作岗位或参与社区活动。','挑一件自己喜欢的小事，从十分钟开始，让生活里也有属于自己的时刻。'],
+ community:['社区','加入孕产妇支持群组，与有相似经历的妈妈分享感受，获得理解和陪伴。','在线咨询和健康教育：了解产后恢复和育儿知识。'],
+ expert:['专家','生活方式指导：关注休息、饮食和日常活动。','在线咨询和健康教育：邀请家庭共同参与，为产后恢复和新生儿照护做好准备。'],
+ education:['在线咨询和健康教育','关注产后恢复、情绪健康和育儿知识。','如果持续感到情绪低落或不适，请联系专业医疗人员，获得适合自己的帮助。'],
+ lifestyle:['生活方式指导','在身体允许的情况下，逐步恢复适度活动，保持规律饮食，为自己安排休息。','邀请家人分担照护，让日常生活更轻松一些。'],
+ heart:['心率变异性','当前显示：100次/分。','心率数据升高。留意当下的身体感受，给自己一点放松的时间。'],
+ skin:['皮肤电导率','当前显示：0.3ms/cm。','皮肤电活动波动，体温正常。']
+};
+const tipAssets={A:'./media/embedded-c93b8c9f3f1176a3f36cdbc5dc79dfa5b90a176872360c69da5c63d96018d128.png',B:'./media/embedded-1c048bb25696cd3fd212b773ebcce90a44d340d961c275e2fe798931697ac9a2.png',C:'./media/embedded-489d9334e21954c5f44ee9f5db2f0bf167f2df4bb340f5080be53c8ef1e9ccf0.png'};
+function notify(message){clearTimeout(toastTimer);$('toast').textContent=message;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,2300)}
+function go(n){page=Math.max(0,Math.min(2,n));track.scrollTo({left:page*track.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});updateGuideFocus()}
+function updateGuideFocus(){[...track.children].forEach((slide,i)=>{slide.querySelectorAll('button').forEach(b=>b.tabIndex=i===page?0:-1);slide.setAttribute('aria-hidden',String(i!==page))})}
+track.addEventListener('scroll',()=>{const n=Math.round(track.scrollLeft/track.clientWidth);if(n!==page){page=n;updateGuideFocus()}},{passive:true});
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(Number(b.dataset.page)));
+document.querySelectorAll('.guide-advance').forEach((b,i)=>b.onclick=()=>go(i+1));
+track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(page+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(page-1)}});
+function fit(){const width=$('app').clientWidth;const scale=width/375;$('homeContent').style.zoom=scale;document.querySelectorAll('.page-canvas,.diary-floating').forEach(el=>el.style.zoom=scale);track.scrollLeft=page*width}
+new ResizeObserver(fit).observe($('app'));fit();updateGuideFocus();
+function syncVideo(){if(!animate||home.hidden||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches){video.pause()}else{video.play().catch(()=>{})}}
+$('start').onclick=()=>{$('onboarding').hidden=true;home.hidden=false;home.scrollTop=0;syncVideo();$('ballTouch').focus({preventScroll:true})};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)video.pause();else syncVideo()});
+$('ballTouch').onclick=()=>{$('emotionArea').classList.remove('poke');void $('emotionArea').offsetWidth;$('emotionArea').classList.add('poke');if(animate)video.play().catch(()=>{})};
+function escapeText(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openDialog(title,content){returnFocus=document.activeElement;$('dialogTitle').textContent=title;$('dialogBody').innerHTML=content;$('backdrop').hidden=false;$('backdrop').querySelector('.dialog').classList.add('dialog-in');$('closeDialog').focus();home.style.overflow='hidden'}
+function closeDialog(){$('backdrop').hidden=true;home.style.overflow='';if(returnFocus)returnFocus.focus({preventScroll:true})}
+$('closeDialog').onclick=closeDialog;$('backdrop').onclick=e=>{if(e.target===$('backdrop'))closeDialog()};
+let tipReturnScroll=0,tipReturnFocus=null;
+function openTip(kind){tipReturnScroll=home.scrollTop;tipReturnFocus=document.activeElement;$('tipOverlayImage').src=tipAssets[kind];$('tipOverlayImage').alt=`锦囊妙计${kind}：推荐放松活动，共同参与产后瑜伽课程、安排定期散步、准备舒缓音乐播放列表`;$('tipOverlay').setAttribute('aria-label',`锦囊妙计${kind}`);$('tipOverlay').hidden=false;[...$('homeContent').children].forEach(el=>{if(el!==$('tipOverlay'))el.inert=true});home.scrollTop=230*$('app').clientWidth/375;$('tipOverlayClose').focus({preventScroll:true})}
+function closeTip(){ $('tipOverlay').hidden=true;[...$('homeContent').children].forEach(el=>el.inert=false);home.scrollTop=tipReturnScroll;if(tipReturnFocus)tipReturnFocus.focus({preventScroll:true}) }
+$('tipOverlayClose').onclick=closeTip;$('tipOverlay').onclick=e=>{if(e.target!==$('tipOverlay'))return;const rect=$('tipOverlay').getBoundingClientRect(),scale=rect.width/375,x=(e.clientX-rect.left)/scale,y=(e.clientY-rect.top)/scale;if(x<29||x>345||y<260||y>906)closeTip()};
+document.addEventListener('keydown',e=>{if(!$('tipOverlay').hidden){if(e.key==='Escape'){e.preventDefault();closeTip()}if(e.key==='Tab'){e.preventDefault();$('tipOverlayClose').focus({preventScroll:true})}return}if($('backdrop').hidden)return;if(e.key==='Escape')closeDialog();if(e.key==='Tab'){const items=[...$('backdrop').querySelectorAll('button,input,textarea')].filter(el=>!el.disabled);const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+function openRecord(){chosenMood=0;openDialog('此刻的心情',`<div class="mood-options">${moodNames.map((name,i)=>`<button class="mood-option" data-mood="${i}" aria-pressed="${i===0}"><img src="${faces[i]}" alt="">${name}</button>`).join('')}</div><textarea id="recordNote" aria-label="写下此刻的感受" placeholder="写下此刻的感受…" maxlength="500"></textarea><button class="primary" id="saveRecord">保存记录</button>`);document.querySelectorAll('[data-mood]').forEach(b=>b.onclick=()=>{chosenMood=Number(b.dataset.mood);document.querySelectorAll('[data-mood]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});$('saveRecord').onclick=()=>{const now=new Date();saved.push({mood:chosenMood,note:$('recordNote').value.trim(),date:now.toISOString(),time:now.toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false})});saved=saved.slice(-100);try{localStorage.setItem('emotion-records',JSON.stringify(saved))}catch{}closeDialog();notify('已记录此刻的心情')}}
+function openHistory(){const list=[...reference.map(([time,mood])=>({time,mood,note:''})),...saved.filter(r=>new Date(r.date).toDateString()===new Date().toDateString())];openDialog('今日情绪记录',`<ul class="history-list">${list.map(r=>`<li><time>${escapeText(r.time)}</time><img src="${faces[r.mood]||faces[0]}" alt=""><div>${escapeText(moodNames[r.mood]||'开心')}${r.note?`<small>${escapeText(r.note)}</small>`:''}</div></li>`).join('')}</ul><button class="primary" id="newRecord">记录此刻</button>`);$('newRecord').onclick=openRecord}
+function openSettings(){openDialog('设置',`<label class="setting-row">情绪球动效<input id="animationToggle" type="checkbox" ${animate?'checked':''}></label><button class="secondary" id="replayGuide">重新查看引导页</button>`);$('animationToggle').onchange=e=>{animate=e.target.checked;try{localStorage.setItem('emotion-animation',animate?'on':'off')}catch{}syncVideo()};$('replayGuide').onclick=()=>{closeDialog();home.hidden=true;$('onboarding').hidden=false;video.pause();go(0)}}
+document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>{const action=b.dataset.action;if(action==='tipA'||action==='tipB'||action==='tipC')return openTip(action.slice(-1));if(action==='record')return openDiary();if(action==='history')return showHistory();if(action==='settings')return showScreen('settingsPage');if(action==='refresh'){video.currentTime=0;syncVideo();$('emotionArea').classList.remove('poke');void $('emotionArea').offsetWidth;$('emotionArea').classList.add('poke');return notify('情绪状态已刷新')}if(action==='profile')return openPerspective();const info=descriptions[action];if(info)openDialog(info[0],info.slice(1).map(t=>`<p>${t}</p>`).join(''))});
+document.querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.time),r=reference[i];$('recordHighlight').hidden=i===5;$('recordHighlight').style.left=b.style.left;notify(`${r[0]} · ${moodNames[r[1]]}`)});
+const portraits=['./media/embedded-cb393c1cf52c05f6c2776c971e5d94778faca95fee73de791438545b84e85567.png','./media/embedded-175b2d3a97087a4310a2d8abab7dd264e3aa6fd34d2577fcb230ffdd0876ff7e.png','./media/embedded-883bfc130fddc29c68dc7cbc141e2ced13f588ba27af1de8738d22c028597262.png','./media/embedded-10ca5aaabec43bef42f8e8e920dc61b26fe008b474da533efa4cbc1a722be054.png','./media/embedded-785d12bd670c977b272f36f425b427109e498f81afcf3d8e1045fae57049d462.png','./media/embedded-ab37ec7fa5abaf2f2f14099012b307e8c97a7491004f40967d91044cbfae6bce.png','./media/embedded-dbcdccf6251f561ffaf10917e9c5ebcd4b5012ac54335d496fc7d0504f5e91ce.png'];
+const communityArt=['./media/embedded-3c363dd61319f86474ba8a18b9ab97ad2bff00e6471d6046d5ec80a83e3631a6.webp','./media/embedded-763e8030aec297e7f379e1ef204de4b602bf1f7cbf2898bfac6193f290668a81.webp','./media/embedded-633bf69020ec2548f84acd47d23fa3a7e965be5ab39d2866861eedf9bb5e6ebd.webp'];
+const communityPostArt=[['./media/embedded-e843d4c148202aab35872d062e574fea9d0a242d1af2fba621235dab10d97ca4.webp','./media/embedded-30ac75297f3b8f88a242232002010d2d6612ee5b2d354364644fe92cdaa38daa.webp','./media/embedded-e88261c55a8eb3a0ebf101ffc9f820cf396cf4307ee5eff22bd56f50dfebfe07.webp'],['./media/embedded-150f883543b5ba06681b91979aea5cb9408df8159cb3e0f2d276565cbc7f6ac6.webp','./media/embedded-331be3ff3f6dc1c0a54d8f87f63dd87f651affdfb529da373477462b65868a57.webp','./media/embedded-8b271c2bbdb431733579b1b09177a93cc59d51fa1e8b6fb81485b6a8fb881306.webp'],['./media/embedded-343bf20f60446606f614322cc1e219c3f12ae8364e352ee7cf75fb85bc328aef.webp','./media/embedded-b19615f17b2a977aea5bae136352a34815e86af91d5cfac46b4de15ead87bdd2.webp','./media/embedded-e0bad64752ae33229938934ef327f89593782c677fffcece6a4453e040692306.webp']];
+const communityData=[
+ [['希希','宝宝最近六个月了，准备开始添加辅食。大家给宝宝做过什么辅食？'],['元元妈妈','今天带元元去晒太阳啦！太阳很大，草儿很绿，黄元元也超级开心哈哈哈哈～'],['比格','我们家宝宝特别喜欢吃蓝莓塔，蒸熟后打成泥，加一点点配方奶，宝宝吃得超开心！']],
+ [['晓晓','孕7周+3天，孕吐真的让人崩溃！早上连喝水都吐，但看到B超里小豆芽的心跳，突然觉得一切都值得～姐妹们坚持住！'],['wawa','准爸爸们看过来！胎教不是妈妈独角戏～我家宝听到爸爸念《小王子》会疯狂蹦迪！爸爸声音低频穿透力强，宝宝出生后更认他声音哦'],['lars','今天给老婆做的健康牌早餐！']],
+ [['一桶橙','肚皮上的弧光是母爱的圣环啊✨！这套剪影照美到窒息，等宝宝长大一起看，ta会知道自己在云朵里就被深深爱着～'],['CC','预产期倒计时10天！紧张又兴奋吧？'],['Labubu','今天天气好！！出门散散心！']]
+];
+let communityTab=0,communityScroll=[0,0,0],activePost={tab:0,index:0},postStates={};
+const communityRanges=[[[285,615],[635,975],[995,1339]],[[285,630],[638,990],[995,1317]],[[285,630],[638,970],[995,1317]]];
+const communityLikeRows=[[590,960,1318],[605,980,1302],[605,940,1302]];
+const postThumbIcon='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h4m0 11V10l5-8c3 0 3 3 2 7h5a2 2 0 0 1 2 2l-2 9a2 2 0 0 1-2 1H8Z"/></svg>';
+function getPostState(tab,index){return postStates[`${tab}-${index}`]||={followed:false,liked:false,comments:[]}}
+function likeButtonContent(liked){return `${postThumbIcon}<span>${liked?1012:1011}</span>`}
+const postShareIcon='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M21 3 10 14M9 4H3v17h17v-6"/></svg>';
+const postCommentIcon='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8l-6 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M7 10h2m2 0h2m2 0h2"/></svg>';
+$('postShare').innerHTML=postShareIcon+'<span>转发</span>';
+$('postComment').innerHTML=postCommentIcon+'<span>评论</span>';
+const referenceCommentCounts=[86,54,86,54,86,54];
+const referenceCommentRows=[609,720,812,927,1026,1118];
+function commentLikes(){return currentPostState().commentLikes||=( {})}
+function syncCommentLikes(){const likes=commentLikes();$('commentLikeOverlay').hidden=!(activePost.tab===0&&activePost.index===0);document.querySelectorAll('[data-comment-like]').forEach(b=>{const index=Number(b.dataset.commentLike),liked=!!likes['reference-'+index];b.style.top=(referenceCommentRows[index]-14)+'px';b.setAttribute('aria-pressed',String(liked));b.innerHTML=postThumbIcon+`<span>${referenceCommentCounts[index]+Number(liked)}</span>`});document.querySelectorAll('[data-local-comment-like]').forEach(b=>{const index=Number(b.dataset.localCommentLike),liked=!!likes['local-'+index];b.setAttribute('aria-pressed',String(liked));b.innerHTML=postThumbIcon+`<span>${Number(liked)}</span>`})}
+document.querySelectorAll('[data-comment-like]').forEach(b=>b.onclick=()=>{const key='reference-'+b.dataset.commentLike,likes=commentLikes();likes[key]=!likes[key];syncCommentLikes()});
+function syncCommunityLikes(){document.querySelectorAll('[data-community-like]').forEach(b=>{const index=Number(b.dataset.communityLike),state=getPostState(communityTab,index);b.setAttribute('aria-pressed',String(state.liked));b.setAttribute('aria-label',`${state.liked?'取消点赞':'点赞'}${communityData[communityTab][index][0]}的帖子，${state.liked?1012:1011}赞`);b.innerHTML=likeButtonContent(state.liked)})}
+function syncPostLike(){const state=currentPostState();$('postLike').setAttribute('aria-pressed',String(state.liked));$('postLike').innerHTML=postThumbIcon+'<span>赞</span>'}
+function togglePostLike(tab,index){const state=getPostState(tab,index);state.liked=!state.liked;syncCommunityLikes();if(activePost.tab===tab&&activePost.index===index)syncPostLike()}
+function openCommunity(){renderCommunity();showScreen('communityPage');$('communityPage').scrollTop=communityScroll[communityTab]}
+function renderCommunity(){
+ $('communityArt').src=communityArt[communityTab];$('communityArt').alt=`社区${['热门','实时','同城'][communityTab]}帖子`;
+ document.querySelectorAll('[data-community-tab]').forEach(b=>{b.setAttribute('aria-selected',String(Number(b.dataset.communityTab)===communityTab));b.tabIndex=Number(b.dataset.communityTab)===communityTab?0:-1});
+ $('communityPosts').innerHTML=communityData[communityTab].map(([name,text],index)=>{const [top,bottom]=communityRanges[communityTab][index];return `<button class="hit community-post-hit" style="top:${top}px;height:${bottom-top}px" data-community-post="${index}" aria-label="查看${escapeText(name)}的帖子：${escapeText(text)}"></button><button class="community-like" style="top:${communityLikeRows[communityTab][index]-17}px" data-community-like="${index}" aria-pressed="false"></button>`}).join('');
+ $('communityPosts').querySelectorAll('[data-community-post]').forEach(b=>b.onclick=()=>openCommunityPost(communityTab,Number(b.dataset.communityPost)));
+ $('communityPosts').querySelectorAll('[data-community-like]').forEach(b=>b.onclick=()=>togglePostLike(communityTab,Number(b.dataset.communityLike)));syncCommunityLikes();
+}
+function selectCommunityTab(tab){communityScroll[communityTab]=$('communityPage').scrollTop;communityTab=tab;renderCommunity();$('communityPage').scrollTop=communityScroll[tab]}
+document.querySelectorAll('[data-community-tab]').forEach(b=>{b.onclick=()=>selectCommunityTab(Number(b.dataset.communityTab));b.onkeydown=e=>{if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){e.preventDefault();selectCommunityTab(e.key==='Home'?0:e.key==='End'?2:(communityTab+(e.key==='ArrowRight'?1:2))%3);document.querySelector(`[data-community-tab="${communityTab}"]`).focus({preventScroll:true})}}});
+document.querySelector('[data-action="community"]').onclick=openCommunity;
+function currentPostState(){return getPostState(activePost.tab,activePost.index)}
+function openCommunityPost(tab,index){
+ communityScroll[communityTab]=$('communityPage').scrollTop;activePost={tab,index};const [name,text]=communityData[tab][index];const reference=tab===0&&index===0;
+ $('postArt').hidden=!reference;$('otherPost').hidden=reference;
+ $('postTitle').textContent=`${name}的帖子`;
+ if(!reference)$('otherPost').innerHTML=`<img class="post-header" src="./media/embedded-5e88f874d6826af294ff7b7fb00035d296de4a788f79824b14cca5807a23b6fd.png" alt=""><img class="post-source" src="${communityPostArt[tab][index]}" alt="${escapeText(name)}：${escapeText(text)}"><img class="post-sharing" src="./media/embedded-b92b2b4b387cb462edce261541228f68f65f7f943aa65781409a56a1b89e090d.png" alt=""><div class="post-comments-heading">转发 223　　评论 <span id="otherPostCommentCount">0</span>　　赞 1011</div><p class="post-empty">暂无评论</p>`;
+ const state=currentPostState();$('postFollow').setAttribute('aria-pressed',String(state.followed));$('postFollow').textContent=state.followed?'已关注':reference?'':'+关注';$('postFollow').setAttribute('aria-label',state.followed?'取消关注作者':'关注作者');$('postLike').setAttribute('aria-pressed',String(state.liked));renderPostComments();
+ syncPostLike();showScreen('postPage');$('postScroll').scrollTop=0;
+}
+function renderPostComments(){const comments=currentPostState().comments;const list=$('postCommentList');list.hidden=!comments.length;list.innerHTML=comments.map((text,index)=>`<div class="post-local-comment"><strong>我</strong>${escapeText(text)}<button class="local-comment-like" data-local-comment-like="${index}" aria-label="点赞我的第${index+1}条评论"></button></div>`).join('');if(!$('otherPost').hidden){$('otherPost').querySelector('.post-empty').hidden=!!comments.length;$('otherPostCommentCount').textContent=comments.length;$('otherPost').style.position='relative';}list.querySelectorAll('[data-local-comment-like]').forEach(b=>b.onclick=()=>{const key='local-'+b.dataset.localCommentLike,likes=commentLikes();likes[key]=!likes[key];syncCommentLikes()});syncCommentLikes()}
+$('postFollow').onclick=()=>{const state=currentPostState();state.followed=!state.followed;$('postFollow').setAttribute('aria-pressed',String(state.followed));$('postFollow').textContent=state.followed?'已关注':'+关注';$('postFollow').setAttribute('aria-label',state.followed?'取消关注作者':'关注作者')};
+$('postLike').onclick=()=>togglePostLike(activePost.tab,activePost.index);
+$('postComment').onclick=()=>{openDialog('评论帖子','<textarea id="communityCommentInput" aria-label="评论内容" placeholder="写下你的评论…" maxlength="1000"></textarea><button class="primary" id="publishCommunityComment">发布</button>');$('publishCommunityComment').onclick=()=>{const text=$('communityCommentInput').value.trim();if(!text)return notify('请输入评论内容');currentPostState().comments.push(text);closeDialog();renderPostComments();$('postScroll').scrollTop=$('postScroll').scrollHeight;notify('评论已发布')}};
+$('postShare').onclick=()=>{const [name,text]=communityData[activePost.tab][activePost.index];openDialog('转发帖子',`<p>${escapeText(name)}：${escapeText(text)}</p><button class="primary" id="copyCommunityPost">复制帖子内容</button>`);$('copyCommunityPost').onclick=async()=>{try{await navigator.clipboard.writeText(`${name}：${text}`);closeDialog();notify('帖子内容已复制')}catch{notify('请选中正文复制')}}};
+$('communitySearch').onclick=()=>{openDialog('搜索社区','<input class="dialog-input" id="communitySearchInput" type="search" aria-label="搜索帖子" placeholder="搜索作者或帖子内容"><div class="community-search-results" id="communitySearchResults"></div>');const render=()=>{const query=$('communitySearchInput').value.trim();$('communitySearchResults').innerHTML=communityData.flatMap((posts,tab)=>posts.map(([name,text],index)=>({name,text,tab,index}))).filter(p=>!query||(p.name+p.text).includes(query)).map(p=>`<button class="community-search-result" data-search-post="${p.tab},${p.index}"><strong>${escapeText(p.name)}</strong>${escapeText(p.text)}</button>`).join('')||'<p>暂无相关帖子</p>';$('communitySearchResults').querySelectorAll('button').forEach(b=>b.onclick=()=>{const [tab,index]=b.dataset.searchPost.split(',').map(Number);closeDialog();openCommunityPost(tab,index)})};$('communitySearchInput').oninput=render;render();$('communitySearchInput').focus()};
+const family=[['妻子',1],['丈夫',0],['婆婆',2],['妈妈',3],['爸爸',4],['公公',5],['弟弟',6]];
+const storage={get(key,fallback){try{const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value)}catch{return fallback}},set(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}}};
+let currentScreen='onboarding',screenStack=[],selectedPerspective=0,customIdentity='丈夫',customAvatar=0,customPhoto='',customSaved=null,activePerspective=storage.get('emotion-perspective',null);
+// Custom identities belong to this visit; reloading restores the add-custom tile.
+try{localStorage.removeItem('emotion-custom-view');if(activePerspective?.custom)localStorage.removeItem('emotion-perspective')}catch{}
+if(activePerspective?.custom)activePerspective=null;
+let diaries=[],draft='',editingDiaryId=null;
+let searchHistory=storage.get('emotion-search-history',['产后抑郁症症状','产后抑郁的预防','产后抑郁筛查量表','了解产后情绪的调节方式','如何预防']);
+if(!Array.isArray(searchHistory))searchHistory=[];
+const relatedDefault=['产后抑郁放松技巧','产后心理护理','产后自我保健解决方案','产后放松和恢复'];
+let relatedSearches=storage.get('emotion-related-searches',relatedDefault);
+if(!Array.isArray(relatedSearches))relatedSearches=relatedDefault;
+let dark=storage.get('emotion-dark-mode',false);
+$('darkMode').checked=dark;$('app').classList.toggle('dark',dark);
+function showScreen(id,push=true){
+ clearTimeout(toastTimer);$('toast').hidden=true;
+ if(currentScreen==='editorPage')draft=$('diaryInput').value;
+ if(push&&id!==currentScreen)screenStack.push(currentScreen);
+ document.querySelectorAll('#app > .screen').forEach(s=>s.hidden=s.id!==id);
+ currentScreen=id;syncVideo();fit();
+ if(id==='home')$('ballTouch').focus({preventScroll:true});
+ else $(id).querySelector('button,input')?.focus({preventScroll:true});
+}
+function goBack(){showScreen(screenStack.pop()||'home',false)}
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=goBack);
+$('start').onclick=()=>{screenStack=[];showScreen('home',false);home.scrollTop=0};
+function applyPerspective(){
+ if(!activePerspective)return;
+ const avatar=$('homeAvatar');avatar.src=activePerspective.photo||portraits[activePerspective.avatar]||portraits[1];avatar.hidden=false;
+ document.querySelector('[data-action="profile"]').setAttribute('aria-label','视角转换');
+ document.querySelector('[data-action="profile"]').title=`视角转换：${activePerspective.name}`;
+}
+applyPerspective();
+function openPerspective(){selectedPerspective=activePerspective?Math.max(0,family.findIndex(r=>r[0]===activePerspective.name)):0;if(activePerspective?.custom)selectedPerspective=7;renderPerspective();showScreen('perspectivePage')}
+function renderPerspective(){
+ $('perspectiveGrid').innerHTML=family.map(([name,avatar],i)=>`<button class="perspective-choice" data-perspective="${i}" aria-label="${name}" aria-pressed="${selectedPerspective===i}"><img src="${portraits[avatar]}" alt="">${name}</button>`).join('')+`<button class="perspective-choice" id="customPerspective" aria-label="自定义视角" aria-pressed="${selectedPerspective===7}">${customSaved?`<img src="${customSaved.photo||portraits[customSaved.avatar]||portraits[0]}" alt="">`:'<span class="custom-plus">+</span>'}<span>${escapeText(customSaved?.name||'自定义')}</span></button>`;
+ document.querySelectorAll('[data-perspective]').forEach(b=>b.onclick=()=>{selectedPerspective=Number(b.dataset.perspective);renderPerspective()});
+ $('customPerspective').onclick=openCustom;
+}
+$('confirmPerspective').onclick=()=>{const r=family[selectedPerspective]||family[0];activePerspective=selectedPerspective===7&&customSaved?{...customSaved,custom:true}:{name:r[0],avatar:r[1],custom:false};if(activePerspective.custom){try{localStorage.removeItem('emotion-perspective')}catch{}}else storage.set('emotion-perspective',activePerspective);applyPerspective();screenStack=[];showScreen('home',false);notify(`已切换为${activePerspective.name}视角`)};
+function openCustom(){customIdentity=customSaved?.name||'丈夫';customAvatar=customSaved?.avatar??0;customPhoto=customSaved?.photo||'';$('identityToolbar').hidden=true;$('customKeyboard').hidden=true;renderCustom();showScreen('customPage')}
+function renderCustom(){
+ const identities=['丈夫','爸爸','妈妈','公公','婆婆','闺蜜','弟弟','妹妹'];
+ $('identityGrid').innerHTML=identities.map(name=>`<button class="identity-choice" data-identity="${name}" aria-pressed="${customIdentity===name}">${name}</button>`).join('')+`<button class="identity-choice custom-identity" id="customIdentityChoice" aria-pressed="${!identities.includes(customIdentity)}">${escapeText(identities.includes(customIdentity)?'自定义':customIdentity)}</button>`;
+ document.querySelectorAll('[data-identity]').forEach(b=>b.onclick=()=>{customIdentity=b.dataset.identity;$('identityToolbar').hidden=true;$('customKeyboard').hidden=true;renderCustom()});
+ $('customIdentityChoice').onclick=()=>{$('customIdentityChoice').textContent='';$('customIdentityChoice').classList.add('identity-editing');$('identityToolbar').hidden=false;$('customKeyboard').hidden=false;$('identityText').value=identities.includes(customIdentity)?'':customIdentity;$('identityText').focus({preventScroll:true})};
+ const order=[0,5,2,3,4,1,6];
+ $('avatarGrid').innerHTML=order.map(i=>`<button class="avatar-choice" data-avatar="${i}" aria-label="头像${i+1}" aria-pressed="${!customPhoto&&customAvatar===i}"><img src="${portraits[i]}" alt=""></button>`).join('')+`<button class="avatar-choice camera-choice" id="uploadAvatarButton" aria-label="上传自定义头像" aria-pressed="${!!customPhoto}">${customPhoto?`<img src="${customPhoto}" alt="">`:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 3h8l2 3h4v14H2V6h4z"/><circle cx="12" cy="12" r="4" fill="#eee"/></svg>'}</button>`;
+ document.querySelectorAll('[data-avatar]').forEach(b=>b.onclick=()=>{customAvatar=Number(b.dataset.avatar);customPhoto='';renderCustom()});
+ $('uploadAvatarButton').onclick=()=>$('avatarUpload').click();
+}
+$('confirmIdentity').onclick=()=>{const name=$('identityText').value.trim();if(!name){notify('请输入身份');return}customIdentity=name;$('identityToolbar').hidden=true;$('customKeyboard').hidden=true;renderCustom()};
+$('identityText').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('confirmIdentity').click()}};
+$('identityText').oninput=()=>{$('customIdentityChoice').textContent=$('identityText').value};
+$('avatarUpload').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ if(!file.type.startsWith('image/')||file.size>8*1024*1024){notify('请选择 8MB 以内的图片');e.target.value='';return}
+ try{const bitmap=await createImageBitmap(file);const canvas=document.createElement('canvas');canvas.width=canvas.height=240;const size=Math.min(bitmap.width,bitmap.height);canvas.getContext('2d').drawImage(bitmap,(bitmap.width-size)/2,(bitmap.height-size)/2,size,size,0,0,240,240);customPhoto=canvas.toDataURL('image/jpeg',.85);bitmap.close();renderCustom()}catch{notify('这张图片无法读取，请选择其他图片')}e.target.value='';
+};
+$('confirmCustom').onclick=()=>{
+ if(!$('identityToolbar').hidden){const name=$('identityText').value.trim();if(!name){notify('请输入身份');return}customIdentity=name}
+ customSaved={name:customIdentity,avatar:customAvatar,photo:customPhoto};selectedPerspective=7;renderPerspective();goBack();
+};
+function openDiary(entry=null){
+ showScreen('diaryPage');renderDiary(entry);$('diaryScroll').scrollTop=0;
+}
+function renderDiary(entry=null){
+ const latest=entry||diaries[diaries.length-1];
+ const content=$('diaryPage').querySelector('.diary-page-content');
+ content.classList.toggle('has-entry',!!latest);
+ if(!latest){$('diaryCustomCard').hidden=true;content.style.minHeight='812px';return}
+ $('diaryCustomCard').hidden=false;
+ const date=new Date(latest.date);const dateLabel=Number.isNaN(date.getTime())?'':`${date.getFullYear()}年${date.getMonth()+1}月${date.getDate()}日`;
+ $('diaryCustomCard').innerHTML=`<img src="./media/embedded-52c2dd292bd1092149c82c77069d05559a4a575c9e38b3736979493254bd65e1.png" alt="日记配图"><div class="diary-meta"><strong>四川省成都市</strong><span>${dateLabel}　晴</span></div><p>${escapeText(latest.text)}</p>`;
+ requestAnimationFrame(()=>{content.style.minHeight=Math.max(812,105+$('diaryCustomCard').offsetHeight)+'px'});
+}
+function openDiaryEditor(){editingDiaryId=null;$('diaryInput').value=draft;$('diaryInput').classList.add('typing');$('diaryKeyboard').hidden=false;$('editorActions').hidden=true;showScreen('editorPage');$('diaryInput').focus({preventScroll:true})}
+$('newDiary').onclick=openDiaryEditor;
+$('diaryInput').oninput=()=>{draft=$('diaryInput').value};
+function saveDiaryEntry(){
+ const text=$('diaryInput').value.trim();if(!text){draft='';return false}
+ const entry={id:editingDiaryId||`${Date.now()}-${Math.random().toString(36).slice(2,7)}`,date:new Date().toISOString(),text,perspective:activePerspective?.name||'妻子'};
+ const index=diaries.findIndex(d=>d.id===entry.id);if(index<0)diaries.push(entry);else diaries[index]=entry;diaries=diaries.slice(-100);
+ draft='';$('diaryInput').value='';renderDiary(entry);return true;
+}
+function finishDiary(){const savedEntry=saveDiaryEntry();goBack();if(currentScreen!=='diaryPage')showScreen('diaryPage');if(savedEntry)notify('日记已保存')}
+$('editorBack').onclick=finishDiary;$('saveDiary').onclick=finishDiary;
+$('diarySearch').onclick=openSearch;$('editorSearch').onclick=()=>{draft=$('diaryInput').value;openSearch()};
+const trashIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg>';
+function openSearch(){$('searchInput').value='';renderSearch();$('searchKeyboard').hidden=false;showScreen('searchPage');$('searchInput').focus({preventScroll:true})}
+function renderSearch(){
+ $('searchContent').innerHTML=`<div class="search-heading"><h2>搜索记录</h2><button class="trash-button" id="clearHistory" aria-label="清空搜索记录">${trashIcon}</button></div><div class="search-tags">${searchHistory.map((text,i)=>`<span class="search-tag"><button data-query="${escapeText(text)}">${escapeText(text)}</button><button class="remove-tag" data-remove-query="${i}" aria-label="删除${escapeText(text)}">×</button></span>`).join('')}</div><div class="search-related"><div class="search-heading"><h2>相关搜索</h2><button class="trash-button" id="clearRelated" aria-label="清空相关搜索">${trashIcon}</button></div><div class="search-tags">${relatedSearches.map(text=>`<span class="search-tag"><button data-query="${escapeText(text)}">${escapeText(text)}</button></span>`).join('')}</div></div>`;
+ document.querySelectorAll('[data-query]').forEach(b=>b.onclick=()=>{$('searchInput').value=b.dataset.query;performSearch()});
+ document.querySelectorAll('[data-remove-query]').forEach(b=>b.onclick=()=>{searchHistory.splice(Number(b.dataset.removeQuery),1);storage.set('emotion-search-history',searchHistory);renderSearch()});
+ $('clearHistory').onclick=()=>{searchHistory=[];storage.set('emotion-search-history',searchHistory);renderSearch()};
+ $('clearRelated').onclick=()=>{relatedSearches=[];storage.set('emotion-related-searches',relatedSearches);renderSearch()};
+}
+function performSearch(){
+ const query=$('searchInput').value.trim();if(!query){renderSearch();return}
+ searchHistory=[query,...searchHistory.filter(q=>q!==query)].slice(0,12);storage.set('emotion-search-history',searchHistory);
+ const results=diaries.filter(d=>d.text.includes(query));
+ const articles=Object.entries(descriptions).filter(([,v])=>v.join('').includes(query)||query.includes('产后')&&['建立支持网络','进行自我关怀','专注于个人兴趣'].includes(v[0]));
+ $('searchContent').innerHTML=`<div class="search-heading"><h2>搜索结果</h2></div><div class="search-results">${results.map(d=>`<button class="search-result" data-diary-result="${escapeText(d.id)}"><strong>心情日记</strong>${escapeText(d.text.slice(0,90))}</button>`).join('')}${articles.map(([key,v])=>`<button class="search-result" data-article-result="${key}"><strong>${v[0]}</strong>${v[1]}</button>`).join('')}${!results.length&&!articles.length?'<p>暂无相关记录</p>':''}</div>`;
+ document.querySelectorAll('[data-diary-result]').forEach(b=>b.onclick=()=>{goBack();if(currentScreen!=='diaryPage')showScreen('diaryPage');renderDiary(diaries.find(d=>d.id===b.dataset.diaryResult))});
+ document.querySelectorAll('[data-article-result]').forEach(b=>b.onclick=()=>{const info=descriptions[b.dataset.articleResult];openDialog(info[0],info.slice(1).map(t=>`<p>${t}</p>`).join(''))});
+}
+$('searchForm').onsubmit=e=>{e.preventDefault();performSearch()};$('clearSearch').onclick=()=>{$('searchInput').value='';renderSearch();$('searchInput').focus({preventScroll:true})};$('searchInput').oninput=()=>{if(!$('searchInput').value)renderSearch()};
+function renderKeyboard(containerId,targetId,onReturn){
+ const keyboard=$(containerId);let shifted=false;
+ const draw=()=>{
+  const row=letters=>letters.split('').map(key=>`<button type="button" data-key="${key}">${shifted?key.toUpperCase():key}</button>`).join('');
+  keyboard.innerHTML=`<div class="suggestions"><span>“The”</span><span>the</span><span>to</span></div><div class="key-row">${row('qwertyuiop')}</div><div class="key-row middle">${row('asdfghjkl')}</div><div class="key-row lower"><button class="wide-key" data-key="shift" aria-label="切换大小写">⇧</button>${row('zxcvbnm')}<button class="wide-key" data-key="delete" aria-label="退格">⌫</button></div><div class="key-row bottom"><button data-key="numbers">${shifted?'abc':'ABC'}</button><button class="space-key" data-key="space">space</button><button data-key="return">return</button></div><div class="keyboard-bottom"><button data-key="emoji" aria-label="输入笑脸">☺</button><button data-key="done" aria-label="收起键盘">⌄</button></div><div class="home-bar"></div>`;
+  keyboard.querySelectorAll('button').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{
+   const input=$(targetId),key=b.dataset.key;
+   if(key==='shift'||key==='numbers'){shifted=!shifted;draw();return}
+   if(key==='done'){keyboard.hidden=true;if(targetId==='diaryInput'){input.classList.remove('typing');$('editorActions').hidden=false}if(targetId==='expertInput')closeExpertKeyboard();input.blur();return}
+   if(key==='return'&&onReturn){onReturn();return}
+   let start=input.selectionStart??input.value.length,end=input.selectionEnd??start;
+   const insertion=key==='space'?' ':key==='return'?'\n':key==='emoji'?'☺':key==='delete'?'':shifted?key.toUpperCase():key;
+   if(key==='delete'&&start===end)start=Math.max(0,start-1);
+   const next=input.value.slice(0,start)+insertion+input.value.slice(end);if(input.maxLength>0&&next.length>input.maxLength)return;
+   input.value=next;input.focus({preventScroll:true});try{input.setSelectionRange(start+insertion.length,start+insertion.length)}catch{}input.dispatchEvent(new Event('input',{bubbles:true}));
+  }});
+ };draw();
+}
+renderKeyboard('customKeyboard','identityText',()=>$('confirmIdentity').click());renderKeyboard('diaryKeyboard','diaryInput');renderKeyboard('searchKeyboard','searchInput',performSearch);
+$('diaryInput').onfocus=()=>{$('diaryInput').classList.add('typing');$('diaryKeyboard').hidden=false;$('editorActions').hidden=true};
+$('darkMode').onchange=e=>{dark=e.target.checked;$('app').classList.toggle('dark',dark);storage.set('emotion-dark-mode',dark)};
+function settingsDialog(kind){
+ if(kind==='account'){const name=storage.get('emotion-display-name','');openDialog('账号管理',`<label>昵称<input class="dialog-input" id="displayName" value="${escapeText(name)}" placeholder="输入昵称" maxlength="20"></label><button class="primary" id="saveName">保存</button>`);$('saveName').onclick=()=>{storage.set('emotion-display-name',$('displayName').value.trim());closeDialog();notify('昵称已保存')}}
+ if(kind==='privacy'||kind==='advertising'){const options=kind==='privacy'?[['emotion-notifications','情绪记录提醒'],['emotion-private','日记隐私保护']]:[['emotion-ad-personalized','个性化广告']];openDialog(kind==='privacy'?'隐私与通知':'广告设置',options.map(([key,label])=>`<label class="setting-row">${label}<input type="checkbox" data-preference="${key}" ${storage.get(key,true)?'checked':''}></label>`).join(''));document.querySelectorAll('[data-preference]').forEach(input=>input.onchange=()=>storage.set(input.dataset.preference,input.checked))}
+ if(kind==='unbind'){openDialog('解除绑定','<p>当前暂无绑定的手环。</p><button class="primary" id="unbindDone">完成</button>');$('unbindDone').onclick=closeDialog}
+ if(kind==='device'){openDialog('手环诊断','<p>未检测到已连接的手环。</p><button class="primary" id="retryDevice">重新检测</button>');$('retryDevice').onclick=()=>notify('未检测到已连接的手环')}
+ if(kind==='password'){openDialog('密码设置','<p>当前使用本地体验账号。</p>')}
+ if(kind==='feedback'){openDialog('帮助与反馈',`<textarea id="feedbackText" aria-label="反馈内容" placeholder="写下你的建议…" maxlength="2000"></textarea><button class="primary" id="saveFeedback">保存反馈</button>`);$('saveFeedback').onclick=()=>{const value=$('feedbackText').value.trim();if(!value)return notify('请输入反馈内容');storage.set('emotion-feedback',value);closeDialog();notify('反馈已保存到本机')}}
+ if(kind==='general'){openDialog('通用设置',`<label class="setting-row">情绪球动效<input id="animationToggle" type="checkbox" ${animate?'checked':''}></label><button class="secondary" id="replayGuide">重新查看引导页</button>`);$('animationToggle').onchange=e=>{animate=e.target.checked;try{localStorage.setItem('emotion-animation',animate?'on':'off')}catch{}syncVideo()};$('replayGuide').onclick=()=>{closeDialog();screenStack=[];showScreen('onboarding',false);go(0)}}
+}
+document.querySelectorAll('[data-setting]').forEach(b=>b.onclick=()=>settingsDialog(b.dataset.setting));
+$('logout').onclick=()=>{openDialog('退出登录','<p>确认退出当前体验？</p><button class="primary" id="confirmLogout">退出登录</button>');$('confirmLogout').onclick=()=>{closeDialog();screenStack=[];showScreen('onboarding',false);go(0)}};
+const historyFaces=['./media/embedded-4d1f014842f35884358dcbabec7b61e107a7711bf56d797dd3825d048bf7a238.png','./media/embedded-717035a7b003d171c7596e83869cad0ebfbb518e22d90109e9401889379a2484.png','./media/embedded-92a16a1034cd43e2c347303dfde786c9a4eb318a099b213224949c3004a49c4c.png','./media/embedded-7e227279ef7326322c83e2df27491954969b76ee2691d2d5ebea195cca16a0d2.png','./media/embedded-014a7e67b555ef4a267292da936b73d9f640660a45f28f87b24b561d187c60df.png','./media/embedded-b4be62e12a278e6b593187d2651a1a807b5384b6db922e498e707ea49914c6d5.png'];
+const historyMoodNames=['开心','平静','低落','焦虑','烦躁','生气'];
+const decemberMoods=[0,1,2,1,1,3,0,2,1,1,3,4,5,1,1,3,0,5,0,1,2,1,3,4,0,5,0,1,0,null,null];
+const referenceDiaryDays=new Set([3,8,12,13,18,23,25,26]);
+const historyToday=new Date(2026,11,27);
+let historySelected=new Date(2026,11,25),calendarPending=new Date(2026,11,25),calendarYear=2026,calendarMonth=11;
+function dateKey(date){return `${date.getFullYear()}-${date.getMonth()+1}-${date.getDate()}`}
+function diaryForDate(date){return diaries.findLast(d=>dateKey(new Date(d.date))===dateKey(date))}
+function historyDayRecord(date){
+ const referenceMonth=date.getFullYear()===2026&&date.getMonth()===11;
+ const entries=saved.filter(r=>dateKey(new Date(r.date))===dateKey(date));
+ const entry=entries[entries.length-1];
+ const mood=entry?[0,1,2,3,5][entry.mood]:referenceMonth?decemberMoods[date.getDate()-1]:null;
+ return {mood: mood??null,diary:!!diaryForDate(date)||referenceMonth&&referenceDiaryDays.has(date.getDate()),note:entry?.note||''};
+}
+function showHistory(){renderHistory();showScreen('historyPage');$('historyPage').scrollTop=0;requestAnimationFrame(fitHistoryReminder)}
+let historyReminderObserver;
+function fitHistoryReminder(){
+ const reminder=$('historyReminder').closest('.history-reminder'),canvas=document.querySelector('.history-canvas'),button=$('historyViewDiary');
+ if(!reminder||!canvas||!button||!$('historyPage').offsetWidth)return;
+ if(!historyReminderObserver){historyReminderObserver=new ResizeObserver(()=>requestAnimationFrame(fitHistoryReminder));historyReminderObserver.observe(reminder)}
+ const buttonTop=Math.ceil(reminder.offsetTop+reminder.offsetHeight+14);
+ button.style.top=`${buttonTop}px`;
+ canvas.style.minHeight=`${Math.max(812,buttonTop+button.offsetHeight+14)}px`;
+}
+function renderHistory(){
+ const year=historySelected.getFullYear(),month=historySelected.getMonth(),days=new Date(year,month+1,0).getDate();
+ $('historyMonth').textContent=`${year}年${month+1}月`;
+ // The supplied December prototype lays out dates sequentially from the first column.
+ const offset=year===2026&&month===11?0:new Date(year,month,1).getDay();
+ $('historyDays').innerHTML='<span aria-hidden="true"></span>'.repeat(offset)+Array.from({length:days},(_,i)=>{
+  const date=new Date(year,month,i+1),record=historyDayRecord(date),selected=dateKey(date)===dateKey(historySelected),today=dateKey(date)===dateKey(historyToday);
+  return `<button class="history-day${today?' today':''}" data-history-date="${i+1}" aria-label="${year}年${month+1}月${i+1}日${record.mood===null?'，暂无情绪记录':'，'+historyMoodNames[record.mood]}${record.diary?'，有心情日记':''}${today?'，今日':''}" aria-pressed="${selected}"${today?' aria-current="date"':''}><span class="day-number">${i+1}</span>${record.mood===null?'':`<img src="${historyFaces[record.mood]}" alt="">`}${record.diary?'<span class="diary-dot" aria-hidden="true"></span>':''}</button>`;
+ }).join('');
+ const rows=Math.ceil((offset+days)/7);$('historyDays').style.gridAutoRows=`${425/rows}px`;$('historyDays').classList.toggle('six-rows',rows===6);
+ document.querySelectorAll('[data-history-date]').forEach(b=>b.onclick=()=>{historySelected=new Date(year,month,Number(b.dataset.historyDate));renderHistory()});
+ const todayLabel=`今天 ${historyToday.getMonth()+1}月${historyToday.getDate()}日`;
+ let lunar='';try{lunar=new Intl.DateTimeFormat('zh-CN-u-ca-chinese',{month:'long',day:'numeric'}).format(historyToday)}catch{}
+ $('historyDateLine').innerHTML=`<span>${todayLabel}</span><span>${year===2026&&month===11?'农历十一月廿七':escapeText(lunar)}</span>`;
+ const record=historyDayRecord(historySelected);
+ const babyDays=year===2026&&month===11&&historySelected.getDate()===18?191:200+Math.round((Date.UTC(year,month,historySelected.getDate())-Date.UTC(2026,11,25))/86400000);
+ const advice=record.mood===0?'身体仍在恢复中。请保持均衡饮食，适量运动，确保充足休息。如有任何不适，请及时就医。祝您和宝宝健康快乐！':record.mood===null?'当天暂无情绪记录。':record.mood===2||record.mood===5?'今日情绪较低落，可以听音乐、去户外运动缓解焦虑。请确保充足休息，如有任何不适，请及时就医。祝您和宝宝健康快乐！':record.mood===1?'今日心情平静。请保持均衡饮食，适量活动，确保充足休息。祝您和宝宝健康快乐！':'今天情绪有些起伏，可以和家人聊聊，给自己一些休息时间。如有任何不适，请及时就医。';
+ $('historyReminder').innerHTML=`<p>${record.mood===null?'':`今天您的宝宝已经诞生<strong>${Math.max(0,babyDays)}天</strong>了！<br>`}${escapeText(record.note||advice)}</p>`;
+ const diary=diaryForDate(historySelected);$('historyViewDiary').disabled=!record.diary;$('historyViewDiary').title=record.diary?'查看当天日记':'当天没有心情日记';
+ $('historyViewDiary').onclick=()=>{if(diary)return openDiary(diary);showScreen('diaryPage');$('diaryCustomCard').hidden=true;const content=$('diaryPage').querySelector('.diary-page-content');content.classList.remove('has-entry');content.style.minHeight='812px';$('diaryScroll').scrollTop=0};
+ requestAnimationFrame(fitHistoryReminder);
+}
+function renderCalendar(){
+ $('calendarMonth').value=String(calendarMonth);$('calendarYear').value=String(calendarYear);
+ const offset=(new Date(calendarYear,calendarMonth,1).getDay()+6)%7;
+ $('calendarDays').innerHTML=Array.from({length:42},(_,i)=>{
+  const date=new Date(calendarYear,calendarMonth,1-offset+i),other=date.getMonth()!==calendarMonth;
+  return `<button class="calendar-day${other?' other-month':''}" data-calendar-date="${date.getFullYear()},${date.getMonth()},${date.getDate()}" aria-label="${date.getFullYear()}年${date.getMonth()+1}月${date.getDate()}日" aria-pressed="${dateKey(date)===dateKey(calendarPending)}">${date.getDate()}</button>`;
+ }).join('');
+ $('calendarDays').querySelectorAll('button').forEach(b=>b.onclick=()=>{const [year,month,day]=b.dataset.calendarDate.split(',').map(Number);calendarPending=new Date(year,month,day);renderCalendar();$('calendarDays').querySelector('[aria-pressed="true"]')?.focus({preventScroll:true})});
+}
+$('calendarMonth').innerHTML=Array.from({length:12},(_,i)=>`<option value="${i}">${i+1}</option>`).join('');
+$('openCalendar').onclick=()=>{calendarPending=new Date(historySelected);calendarYear=calendarPending.getFullYear();calendarMonth=calendarPending.getMonth();renderCalendar();$('historyCalendar').hidden=false;$('calendarDays').querySelector('[aria-pressed="true"]')?.focus({preventScroll:true})};
+function closeCalendar(){$('historyCalendar').hidden=true;$('openCalendar').focus({preventScroll:true})}
+$('calendarCancel').onclick=closeCalendar;
+$('calendarConfirm').onclick=()=>{historySelected=new Date(calendarPending);renderHistory();closeCalendar()};
+function moveCalendar(amount){const date=new Date(calendarYear,calendarMonth+amount,1);if(date.getFullYear()<1900||date.getFullYear()>2100)return;calendarYear=date.getFullYear();calendarMonth=date.getMonth();renderCalendar()}
+$('calendarPrev').onclick=()=>moveCalendar(-1);$('calendarNext').onclick=()=>moveCalendar(1);
+$('calendarMonth').onchange=e=>{calendarMonth=Number(e.target.value);renderCalendar()};
+$('calendarYear').onchange=e=>{const value=Number(e.target.value);if(!Number.isInteger(value)||value<1900||value>2100){e.target.value=calendarYear;return}if(value===calendarYear)return;calendarYear=value;renderCalendar()};
+$('historyCalendar').onclick=e=>{if(e.target===$('historyCalendar'))closeCalendar()};
+$('historyCalendar').onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeCalendar()}if(e.key==='Tab'){const controls=[...$('historyCalendar').querySelectorAll('button,input,select')];const first=controls[0],last=controls[controls.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}};
+const expertArtwork='./media/embedded-17c29732b90816632abaf6f47b186ed0dcd94f6e42032ba05b5e6a802b3e8e42.png',expertTypingArtwork='./media/embedded-447c4b3d118b7d143c0daf790037955c6faf37f2b152426327a00706b7b80931.png';
+let expertMessages=[];
+function fitExpert(){const scale=$('app').clientWidth/375;$('expertCanvas').style.height=($('app').clientHeight/scale)+'px'}
+new ResizeObserver(fitExpert).observe($('app'));fitExpert();
+function openExpert(){closeExpertKeyboard();$('expertCanvas').classList.toggle('has-messages',expertMessages.length>0);showScreen('expertPage');fitExpert();if(expertMessages.length)scrollExpertToLatest()}
+document.querySelector('[data-action="expert"]').onclick=openExpert;
+$('expertBack').onclick=()=>{closeExpertKeyboard();goBack()};
+function scrollExpertToLatest(){requestAnimationFrame(()=>{$('expertMessages').scrollTop=$('expertMessages').scrollHeight})}
+function openExpertKeyboard(){$('expertCanvas').classList.add('typing');$('expertArt').src=expertTypingArtwork;$('expertKeyboard').hidden=false;if(expertMessages.length)scrollExpertToLatest()}
+function closeExpertKeyboard(){$('expertCanvas').classList.remove('typing');$('expertCanvas').classList.toggle('has-messages',expertMessages.length>0);$('expertArt').src=expertMessages.length?expertTypingArtwork:expertArtwork;$('expertKeyboard').hidden=true;$('expertInput').blur();if(expertMessages.length)scrollExpertToLatest()}
+$('expertInput').onfocus=openExpertKeyboard;
+$('expertCanvas').addEventListener('pointerdown',e=>{if(!$('expertCanvas').classList.contains('typing'))return;if(e.target.closest('.expert-composer,.expert-keyboard,.keyboard'))return;closeExpertKeyboard()});
+$('expertInput').onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();closeExpertKeyboard()}if(e.key==='Enter'&&!e.isComposing){e.preventDefault();sendExpertMessage()}};
+$('expertForm').onsubmit=e=>{e.preventDefault();sendExpertMessage()};
+$('expertSend').onmousedown=e=>e.preventDefault();
+function sendExpertMessage(){const text=$('expertInput').value.trim();if(!text)return;expertMessages.push(text);$('expertInput').value='';$('expertCanvas').classList.add('has-messages');$('expertArt').src=expertTypingArtwork;$('expertMessages').hidden=false;$('expertNewMessages').innerHTML=expertMessages.map(message=>`<div class="expert-user-row"><p>${escapeText(message)}</p><img src="./media/embedded-1d3cf60c8d9ca46bd662536366c4819d7bb8c0eb06bf9e965300eb5154b46f01.webp" alt="我的头像"></div>`).join('');scrollExpertToLatest()}
+renderKeyboard('expertKeyboard','expertInput',sendExpertMessage);
+
+</script>
+</body>
+</html>

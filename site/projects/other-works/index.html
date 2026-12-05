@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Crystal 的设计作品与实习作品册。">
+  <meta name="theme-color" content="#eff0ea">
+  <title>其他设计作品 · Crystal</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./book.css">
+  <script type="module" src="./book.js"></script>
+</head>
+<body>
+  <a class="return-link" href="../../index.html#other-works" aria-label="返回作品集的其他设计作品卡片" title="返回作品集">←</a>
+  <main class="book-stage">
+    <h1 class="visually-hidden">其他设计作品</h1>
+    <div class="cover-view" id="cover-view">
+      <button class="cover" id="open-book" type="button" aria-label="翻开其他设计作品集">
+        <img src="./media/cover.webp" alt="" width="1456" height="1750">
+      </button>
+    </div>
+
+    <section class="book-view" id="book-view" aria-label="作品集内页" hidden>
+      <nav class="top-tabs" aria-label="作品集翻页">
+        <a class="home-tab" id="home-tab" href="#contents" aria-label="返回目录">home</a>
+        <a class="previous-tab arrow-tab" id="previous-page" href="#contents" aria-label="上一页">←</a>
+        <a class="works-tab" id="works-tab" href="#posters">作品</a>
+        <a class="internship-tab" id="internship-tab" href="#internship">实习</a>
+        <a class="next-tab arrow-tab" id="next-page" href="#posters" aria-label="下一页">→</a>
+      </nav>
+      <nav class="chapter-tabs" id="chapter-tabs" aria-label="作品章节"></nav>
+      <div class="spread" id="spread"></div>
+    </section>
+
+    <p class="visually-hidden" id="book-status" role="status"></p>
+    <noscript><p>请启用 JavaScript 以翻阅作品集。</p></noscript>
+  </main>
+
+  <dialog class="poster-dialog" id="poster-dialog" aria-labelledby="poster-title">
+    <div class="poster-dialog-content">
+      <header>
+        <h2 id="poster-title"></h2>
+        <button type="button" id="close-poster" aria-label="关闭动态海报">×</button>
+      </header>
+      <video id="poster-player" controls playsinline></video>
+    </div>
+  </dialog>
+</body>
+</html>
