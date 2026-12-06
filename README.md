@@ -1,2 +1,17 @@
-# crystal-portfolio
-Hosts and maintains Crystal’s interactive Three.js design portfolio, publicly accessible via GitHub Pages.
+# Crystal 空间作品集
+
+走进我的手绘工作室，沿着走廊探索三个房间。这是我用 Three.js 搭建的交互式设计作品集，收录了设计项目、个人简历和获奖证书。
+
+**[打开在线作品集](https://crystalzhou67-ship-it.github.io/crystal-portfolio/)**
+
+## 三个房间
+
+- **设计工作台** · 点击墙上的相框，查看《诺爱》《五色处方》《试途 Wayve》和其他设计作品。
+- **生活空间** · 转动旋转木马照片灯，点击相片近看。
+- **关于我（About Me）** · 跟随纸飞机浏览奖项和技能，点击奖项卡上的「VIEW」查看证书，到达终点后点击「了解更多」翻阅两页简历。
+
+打开网页后，点击「开启旅程」。在电脑上可滚动鼠标，在手机上可上下滑动，沿走廊前进。点击房门进入对应的房间。
+
+## 关于本站
+
+静态网站文件位于 [`site/`](site/)。`main` 分支更新后，GitHub Actions 将其部署到 GitHub Pages。
