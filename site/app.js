@@ -30,11 +30,11 @@ if (publicEdition) {
   $('#award-scroll').setAttribute('aria-label', '奖项列表');
 } else {
   resumeModal.style.setProperty('--resume-contact', 'url("./assets/resume/contact.png")');
-  resumeModal.style.setProperty('--resume-profile', 'url("./assets/resume/profile-preview.jpg")');
+  resumeModal.style.setProperty('--resume-profile', 'url("./assets/resume/profile-spread-preview.jpg")');
 }
 const resumePages = [
-  { id: 'profile', description: '个人简历跨页，含教育背景、项目与实习经历、荣誉和技能' },
-  { id: 'contact', description: '作品集封面与联系方式' },
+  { id: 'profile', file: 'profile.jpg', description: '个人简历跨页，含教育背景、项目与实习经历、荣誉和技能' },
+  { id: 'contact', file: 'contact.png', description: '作品集封面与联系方式' },
 ];
 const modals = [roomModal, awardModal, resumeModal];
 let resumePage = 0, resumeTurn = null, resumeSwipe = null;
@@ -213,7 +213,7 @@ function setResumePage(index) {
   resumeSwipe = null;
   resumeBook.classList.remove('is-turning');
   resumePage = index;
-  const { id, description } = resumePages[index];
+  const { id, file, description } = resumePages[index];
   resumeSpread.dataset.page = id;
   resumeSpread.setAttribute('aria-label', description);
   const pageStatus = $('#resume-page');
@@ -221,7 +221,7 @@ function setResumePage(index) {
   pageStatus.setAttribute('aria-label', `第 ${index + 1} 页，共 ${resumePages.length} 页`);
   resumePrevious.setAttribute('aria-disabled', String(index === 0));
   resumeNext.setAttribute('aria-disabled', String(index === resumePages.length - 1));
-  $('#resume-original').href = `./assets/resume/${id}.png`;
+  $('#resume-original').href = `./assets/resume/${file}`;
 }
 function turnResumePage(direction) {
   const target = resumePage + direction;
