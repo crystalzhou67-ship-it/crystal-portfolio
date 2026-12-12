@@ -1,13 +1,20 @@
 import { createPortfolioScene } from './scene.js';
 import { PROJECTS, AWARDS, SKILLS } from './content.js';
 import { readMemories, getMemory, patchMemory } from './memory-store.js';
+import { PUBLIC_MEMORIES } from './public-memories.js';
 
 const $ = selector => document.querySelector(selector);
 const publicEdition = document.documentElement.hasAttribute('data-public-edition');
+const publishedMemories = document.documentElement.hasAttribute('data-published-memories') ? PUBLIC_MEMORIES : {};
 const awardImageLabel = document.documentElement.hasAttribute('data-redacted-awards') ? '查看大图' : '查看原图';
 const stage = $('#scene-stage'), hint = $('#interaction-hint'), roomModal = $('#room-modal'), roomDialog = roomModal.querySelector('.project-dialog');
 const sceneStart = $('#scene-start'), sceneExit = $('#scene-exit'), sceneRestart = $('#scene-restart'), roomShortcuts = $('#scene-room-shortcuts');
 const photoFocus = $('#life-photo-focus'), photoFocusIndex = $('#life-focus-index'), photoFocusEdit = $('#life-focus-edit');
+if (Object.keys(publishedMemories).length) {
+  photoFocusEdit.textContent = '查看记录';
+  $('#upload-photos').textContent = '查看记录';
+  $('#upload-photos').title = '查看生活空间的照片与文字';
+}
 const lampButton = $('#lamp-button'), lampIcon = lampButton.querySelector('[aria-hidden]'), lampLabel = $('#lamp-label');
 let focusedPhoto = null;
 const projectLinks = $('#studio-project-links'), projectDetail = $('#studio-project-detail');
@@ -31,7 +38,9 @@ const resumePages = [
 ];
 const modals = [roomModal, awardModal, resumeModal];
 let resumePage = 0, resumeTurn = null, resumeSwipe = null;
-let scene, lastState = null, returnFocus = null, activePhoto = 0, objectUrl = null, memorySaveTimer = 0, photoRecords = new Map();
+let scene, lastState = null, returnFocus = null, activePhoto = 0, objectUrl = null, memorySaveTimer = 0;
+let memoryFramesLoaded = false;
+const memoryReady = readMemories().catch(() => showToast('照片存储暂不可用'));
 const roomNames = { studio: '设计工作台', life: '生活空间', about: '关于我' };
 const roomHints = {
   studio: '滚动、左右拖动或使用方向键浏览相框。点击相框后，它会移到中央并翻面。',
@@ -48,6 +57,12 @@ const sceneHint = state => {
 const setSceneData = state => {
   if (!state) return;
   lastState = state;
+  if (state.activeRoom === 'life' && scene && !memoryFramesLoaded) {
+    memoryFramesLoaded = true;
+    void memoryReady.then(() => {
+      for (let id = 0; id < 16; id++) setMemoryFrame(id);
+    });
+  }
   stage.dataset.scene = state.inRoom ? state.activeRoom : state.phase;
   hint.textContent = sceneHint(state);
   projectLinks.hidden = !state.inRoom || state.activeRoom !== 'studio'; $('#life-controls').hidden = !state.inRoom || state.activeRoom !== 'life'; $('#about-controls').hidden = !state.inRoom || state.activeRoom !== 'about';
@@ -116,21 +131,43 @@ function showProject(view) {
 }
 function updateMemoryPhoto(url) { const image = $('#memory-image'); image.hidden = !url; image.src = url || ''; $('#memory-placeholder').hidden = Boolean(url); }
 function revokePhotoUrl() { if (objectUrl) URL.revokeObjectURL(objectUrl); objectUrl = null; }
-function setPhotoRecord(id, photo) { photoRecords.set(id, { ...(photoRecords.get(id) || { id, note: '' }), id, photo }); }
+const memoryFor = id => getMemory(id, publishedMemories[id]);
+function setMemoryFrame(id) {
+  const { photo } = memoryFor(id);
+  scene.setPhoto(id, photo instanceof Blob ? URL.createObjectURL(photo) : photo);
+}
 function updateMemoryDialog() {
-  const record = photoRecords.get(activePhoto) || getMemory(activePhoto); $('#room-title').textContent = `生活记录 ${String(activePhoto + 1).padStart(2, '0')}`;
-  $('#room-index').textContent = `${String(activePhoto + 1).padStart(2, '0')} / 16`; $('#memory-note').value = record.note || ''; $('#memory-status').textContent = '内容仅保存在此浏览器';
-  revokePhotoUrl(); const photo = record.photo; const url = photo ? URL.createObjectURL(photo) : ''; if (url) objectUrl = url; updateMemoryPhoto(url);
+  const record = memoryFor(activePhoto); $('#room-title').textContent = `生活记录 ${String(activePhoto + 1).padStart(2, '0')}`;
+  $('#room-index').textContent = `${String(activePhoto + 1).padStart(2, '0')} / 16`; $('#memory-note').value = record.note || ''; $('#memory-status').textContent = '编辑仅保存在此浏览器';
+  revokePhotoUrl();
+  const photo = record.photo;
+  if (photo instanceof Blob) objectUrl = URL.createObjectURL(photo);
+  updateMemoryPhoto(objectUrl || photo);
   $('#remove-memory-photo').disabled = !photo;
 }
-async function persistMemoryNote(id, note) { const record = await patchMemory(id, { note }); photoRecords.set(id, record); return record; }
+async function persistMemoryNote(id, note) {
+  if (memoryFor(id).note !== note) await patchMemory(id, { note });
+}
+function pendingMemoryNote(id) {
+  const note = $('#memory-note')?.value;
+  clearTimeout(memorySaveTimer);
+  return note !== undefined && note !== memoryFor(id).note ? { note } : {};
+}
 async function openMemory(index) {
+  await memoryReady;
   activePhoto = Math.max(0, Math.min(15, index));
   showModal(roomModal, () => { $('#room-eyebrow').textContent = 'LIFE SPACE · MEMORY'; $('#room-content').innerHTML = '<div class="memory-layout"><div class="memory-image-wrap"><img id="memory-image" alt="生活相片" hidden><div id="memory-placeholder" class="memory-placeholder">待放入照片</div></div><div class="memory-edit"><div class="memory-nav"><button id="memory-prev" type="button" aria-label="上一张">←</button><span id="room-index"></span><button id="memory-next" type="button" aria-label="下一张">→</button></div><label class="field-label" for="memory-note">心情、感悟</label><textarea id="memory-note" rows="4" maxlength="320" placeholder="在这里写下这段生活记录……"></textarea><p id="memory-status" class="storage-note"></p><div class="memory-actions"><button id="memory-upload" type="button">上传照片</button><button id="remove-memory-photo" type="button">移除照片</button></div></div></div>'; updateMemoryDialog();
     const changePhoto = async delta => { const id = activePhoto, note = $('#memory-note').value; clearTimeout(memorySaveTimer); try { await persistMemoryNote(id, note); activePhoto = (id + delta + 16) % 16; updateMemoryDialog(); } catch { $('#memory-status').textContent = '保存失败'; } };
     $('#memory-prev').addEventListener('click', () => void changePhoto(-1)); $('#memory-next').addEventListener('click', () => void changePhoto(1)); $('#memory-upload').addEventListener('click', () => $('#memory-file').click());
     $('#memory-note').addEventListener('input', () => { const id = activePhoto, note = $('#memory-note').value; $('#memory-status').textContent = '正在保存…'; clearTimeout(memorySaveTimer); memorySaveTimer = setTimeout(async () => { try { await persistMemoryNote(id, note); if (activePhoto === id && !roomModal.hidden) $('#memory-status').textContent = '已保存在此浏览器'; } catch { if (activePhoto === id) $('#memory-status').textContent = '保存失败'; } }, 350); });
-    $('#remove-memory-photo').addEventListener('click', async () => { const record = await patchMemory(activePhoto, { photo: null }); photoRecords.set(activePhoto, record); updateMemoryDialog(); scene.setPhoto(activePhoto, null); });
+    $('#remove-memory-photo').addEventListener('click', async () => {
+      const id = activePhoto;
+      try {
+        await patchMemory(id, { photo: null, ...pendingMemoryNote(id) });
+        setMemoryFrame(id);
+        if (!roomModal.hidden && activePhoto === id) updateMemoryDialog();
+      } catch { showToast('照片移除失败'); }
+    });
   }, roomDialog);
 }
 function openAward(index) {
@@ -254,10 +291,19 @@ if (scene) {
     scene.restoreStudioProject('other', savedView);
     history.replaceState(history.state, '', location.pathname + location.search);
   } else setSceneData(scene.inspect());
-  readMemories().then(records => { for (const record of records) { photoRecords.set(record.id, record); if (record.photo) { const url = URL.createObjectURL(record.photo); scene.setPhoto(record.id, url); } } }).catch(() => showToast('照片存储暂不可用'));
 }
 
-$('#memory-file').addEventListener('change', async event => { const file = event.target.files?.[0]; event.target.value = ''; if (!file || !file.type.startsWith('image/')) return; try { const record = await patchMemory(activePhoto, { photo: file, note: $('#memory-note')?.value || '' }); photoRecords.set(activePhoto, record); const url = URL.createObjectURL(file); scene.setPhoto(activePhoto, url); updateMemoryDialog(); } catch { $('#memory-status').textContent = '照片保存失败，请尝试较小的图片'; } });
+$('#memory-file').addEventListener('change', async event => {
+  const file = event.target.files?.[0];
+  event.target.value = '';
+  if (!file?.type.startsWith('image/')) return;
+  const id = activePhoto;
+  try {
+    await patchMemory(id, { photo: file, ...pendingMemoryNote(id) });
+    setMemoryFrame(id);
+    if (!roomModal.hidden && activePhoto === id) updateMemoryDialog();
+  } catch { showToast('照片保存失败，请尝试较小的图片'); }
+});
 sceneStart.addEventListener('click', () => scene?.start());
 sceneExit.addEventListener('click', () => scene?.exit());
 sceneRestart.addEventListener('click', () => scene?.reset());
